@@ -13,7 +13,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "generate:icons": "node scripts/generate-icons.mjs",
-    "test:contact-security": "node scripts/test-contact-security.mjs"
+    "test:contact-security": "node scripts/test-contact-security.mjs",
+    "test:status": "vite-node scripts/test-status.mjs",
+    "test:status:responsive": "node scripts/test-status-responsive.mjs",
+    "test:ui": "npm run test -w @fossilui/react",
+    "test:status:all": "npm run test:status && npm run test:ui && npm run test:status:responsive"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
@@ -47,6 +51,10 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.2.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -54,7 +62,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.2.4",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "vitest": "^3.2.7"
   }
 }
