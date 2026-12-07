@@ -4,6 +4,8 @@ Animated React components from [Fossil UI](https://fossilui.buzz): buttons, card
 
 Live docs and configurators: https://fossilui.buzz/components
 
+**0.8.0** adds **status** — badge, progress, and skeleton as one curated family of eight variants, with standalone `@fossilui/badge`, `@fossilui/progress`, and `@fossilui/skeleton`.
+
 **0.7.0** adds **select** (eight listbox motions), with standalone `@fossilui/select`, and softens toast / select panel shadows.
 
 **0.6.3** fixes overlay presence so changing `duration` / timing props does not cancel the first open on dropdown, tooltip, modal, alert, and toast panels.
@@ -24,7 +26,10 @@ import {
   Hero,
   Input,
   Modal,
+  Badge,
+  Progress,
   Select,
+  Skeleton,
   Tabs,
   ToastProvider,
   Tooltip,
@@ -36,6 +41,8 @@ import {
 <Alert motion="slide" tone="success" title="Published" description="The template is live." dismissible />
 <Dropdown motion="fade" label="Actions" items={[{ value: 'edit', label: 'Edit' }]} />
 <Select motion="fade" placeholder="Framework" defaultValue="react" items={[{ value: 'react', label: 'React' }]} />
+<Badge motion="dot" tone="success">Live</Badge>
+<Progress motion="grow" value={64} />
 <Tooltip motion="fade" content="Copy link">
   <button type="button">Share</button>
 </Tooltip>
@@ -102,8 +109,11 @@ Import everything from `@fossilui/react`, or one family from its path. Every fam
 | Switch | `@fossilui/react/switch` | `@fossilui/switch` | [/components/toggles](https://fossilui.buzz/components/toggles) |
 | Checkbox | `@fossilui/react/checkbox` | `@fossilui/checkbox` | [/components/toggles](https://fossilui.buzz/components/toggles) |
 | Radio | `@fossilui/react/radio` | `@fossilui/radio` | [/components/toggles](https://fossilui.buzz/components/toggles) |
+| Badge | `@fossilui/react/badge` | `@fossilui/badge` | [/components/status](https://fossilui.buzz/components/status) |
+| Progress | `@fossilui/react/progress` | `@fossilui/progress` | [/components/status](https://fossilui.buzz/components/status) |
+| Skeleton | `@fossilui/react/skeleton` | `@fossilui/skeleton` | [/components/status](https://fossilui.buzz/components/status) |
 
-Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`.
+Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`, `Badge`, `Progress`, `Skeleton`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`. Status is curated like toggles: eight docs variants across badge, progress, and skeleton.
 
 | Family | `motion` values | Default |
 | --- | --- | --- |
@@ -123,6 +133,9 @@ Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`,
 | Switch | `slide` `bounce` `glow` | `slide` |
 | Checkbox | `check` `pop` | `check` |
 | Radio | `scale` `pulse` `glow` | `scale` |
+| Badge | `pulse` `shine` `dot` `glow` | `pulse` |
+| Progress | `grow` `stripe` `indeterminate` | `grow` |
+| Skeleton | `pulse` `shimmer` | `pulse` |
 
 Switch, Checkbox, and Radio also take `color`: `neutral` `indigo` `blue` `pink` `red` `green` `amber`. It tints the on-state track, fill, pulse, and glow. Omit it for the motion defaults (neutral black, or indigo for glow / pulse / pop).
 

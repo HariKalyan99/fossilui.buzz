@@ -1,7 +1,7 @@
 {
   "name": "@fossilui/react",
-  "version": "0.7.0",
-  "description": "Animated React components from Fossil UI — buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, switches, checkboxes, and radios.",
+  "version": "0.8.0",
+  "description": "Animated React components from Fossil UI — buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, switches, checkboxes, radios, badges, progress, and skeletons.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -33,6 +33,9 @@
     "switch",
     "checkbox",
     "radio",
+    "badge",
+    "progress",
+    "skeleton",
     "animation",
     "tailwind",
     "fossil-ui"
@@ -101,17 +104,28 @@
     },
     "./radio": {
       "import": "./dist/radio/index.js"
+    },
+    "./badge": {
+      "import": "./dist/badge/index.js"
+    },
+    "./progress": {
+      "import": "./dist/progress/index.js"
+    },
+    "./skeleton": {
+      "import": "./dist/skeleton/index.js"
     }
   },
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
+    "lucide-react": ">=0.400.0",
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "lucide-react": ">=0.400.0"
+    "react-dom": ">=18.0.0"
   },
   "peerDependenciesMeta": {
     "lucide-react": {
@@ -123,12 +137,18 @@
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^29.1.1",
+    "lucide-react": "^1.14.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "lucide-react": "^1.14.0",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "vitest": "^3.2.7"
   }
 }

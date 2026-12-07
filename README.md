@@ -11,7 +11,7 @@ FossilUI is a developer-first platform for discovering, previewing, and learning
 This repository contains:
 
 - **The FossilUI platform** (this folder) — a React + Vite + Tailwind app that powers the catalog, previews, and code viewer.
-- **[@fossilui/react](./packages/fossil-ui)** (npm **0.7.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, and toggles (switch / checkbox / radio). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/select`, `@fossilui/switch`, and the rest under `packages/`).
+- **[@fossilui/react](./packages/fossil-ui)** (npm **0.8.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, and status (badge / progress / skeleton). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/select`, `@fossilui/badge`, and the rest under `packages/`).
 - **Standalone templates** — each is a self-contained React + Vite + Tailwind project with its own `package.json` and deployment.
 
 ```
