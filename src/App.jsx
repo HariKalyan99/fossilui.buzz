@@ -29,6 +29,7 @@ const Select = lazy(() => import('./pages/Select'))
 const Tooltip = lazy(() => import('./pages/Tooltip'))
 const Toggles = lazy(() => import('./pages/Toggles'))
 const Status = lazy(() => import('./pages/Status'))
+const Quiet = lazy(() => import('./pages/Quiet'))
 const Docs = lazy(() => import('./pages/Docs'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -121,6 +122,18 @@ function RouteSeo() {
   ) {
     title = 'Status - Fossil UI'
     description = 'Animated badges, progress bars, and skeletons from @fossilui/react — eight curated status variants.'
+  } else if (
+    path === '/components/quiet' ||
+    path === '/components/divider' ||
+    path === '/components/tag' ||
+    path === '/components/avatar' ||
+    path === '/components/breadcrumb' ||
+    path === '/components/pagination' ||
+    path === '/components/empty'
+  ) {
+    title = 'Quiet - Fossil UI'
+    description =
+      'Animated dividers, tags, avatars, breadcrumbs, pagination, and empty states from @fossilui/react — eight curated quiet variants.'
   } else if (path === '/docs') {
     title = 'Docs - Fossil UI'
     description = 'Get Fossil UI templates running fast with install, local run, and customization guides.'
@@ -194,6 +207,13 @@ function AnimatedRoutes() {
           <Route path="/components/badge" element={<Navigate to="/components/status" replace />} />
           <Route path="/components/progress" element={<Navigate to="/components/status" replace />} />
           <Route path="/components/skeleton" element={<Navigate to="/components/status" replace />} />
+          <Route path="/components/quiet" element={<Quiet />} />
+          <Route path="/components/divider" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components/tag" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components/avatar" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components/breadcrumb" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components/pagination" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components/empty" element={<Navigate to="/components/quiet" replace />} />
           <Route path="/code" element={<Navigate to="/templates" replace />} />
           <Route path="/docs" element={<Docs />} />
           <Route path="/contact" element={<Contact />} />

@@ -16,6 +16,7 @@
     "test:contact-security": "node scripts/test-contact-security.mjs",
     "test:status": "vite-node scripts/test-status.mjs",
     "test:status:responsive": "node scripts/test-status-responsive.mjs",
+    "test:quiet:responsive": "node scripts/test-quiet-responsive.mjs",
     "test:ui": "npm run test -w @fossilui/react",
     "test:status:all": "npm run test:status && npm run test:ui && npm run test:status:responsive"
   },
