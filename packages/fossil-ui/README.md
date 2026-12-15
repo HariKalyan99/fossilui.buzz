@@ -1,8 +1,10 @@
 # @fossilui/react
 
-Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, and radios. Motions are CSS and the Web Animations API — no animation library to install.
+Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, and empty states. Motions are CSS and the Web Animations API — no animation library to install.
 
 Live docs and configurators: https://fossilui.buzz/components
+
+**0.9.0** adds **quiet** — divider, tag, avatar, breadcrumb, pagination, and empty as one curated family of eight variants, with standalone `@fossilui/divider`, `@fossilui/tag`, `@fossilui/avatar`, `@fossilui/breadcrumb`, `@fossilui/pagination`, and `@fossilui/empty`.
 
 **0.8.0** adds **status** — badge, progress, and skeleton as one curated family of eight variants, with standalone `@fossilui/badge`, `@fossilui/progress`, and `@fossilui/skeleton`.
 

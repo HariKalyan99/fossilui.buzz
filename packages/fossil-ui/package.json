@@ -1,7 +1,7 @@
 {
   "name": "@fossilui/react",
-  "version": "0.8.0",
-  "description": "Animated React components from Fossil UI — buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, switches, checkboxes, radios, badges, progress, and skeletons.",
+  "version": "0.9.0",
+  "description": "Animated React components from Fossil UI \u2014 buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, and empty states.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -38,7 +38,13 @@
     "skeleton",
     "animation",
     "tailwind",
-    "fossil-ui"
+    "fossil-ui",
+    "divider",
+    "tag",
+    "avatar",
+    "breadcrumb",
+    "pagination",
+    "empty"
   ],
   "files": [
     "dist",
@@ -113,6 +119,24 @@
     },
     "./skeleton": {
       "import": "./dist/skeleton/index.js"
+    },
+    "./divider": {
+      "import": "./dist/divider/index.js"
+    },
+    "./tag": {
+      "import": "./dist/tag/index.js"
+    },
+    "./avatar": {
+      "import": "./dist/avatar/index.js"
+    },
+    "./breadcrumb": {
+      "import": "./dist/breadcrumb/index.js"
+    },
+    "./pagination": {
+      "import": "./dist/pagination/index.js"
+    },
+    "./empty": {
+      "import": "./dist/empty/index.js"
     }
   },
   "scripts": {

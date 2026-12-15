@@ -21,6 +21,7 @@ import {
   TextCursorInput,
   ListFilter,
   Activity,
+  Minus,
   ToggleLeft,
 } from 'lucide-react'
 import { Section } from '../components/ui/Section'
@@ -46,6 +47,7 @@ const TEASERS = [
   { name: 'Tooltip', count: '8 variants', href: '/components/tooltip', icon: Info, isNew: true },
   { name: 'Toggles', count: '8 variants', href: '/components/toggles', icon: ToggleLeft, isNew: true },
   { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity, isNew: true },
+  { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus, isNew: true },
 ]
 
 const MotionLink = motion.create(Link)
