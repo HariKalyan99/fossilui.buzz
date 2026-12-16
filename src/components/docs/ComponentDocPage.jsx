@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { CopySnippetButton } from '../buttons/CopySnippetButton'
 import { CodeEditor } from '../code/CodeEditor'
-import { Section, SectionHeader } from '../ui/Section'
+import { SectionHeader } from '../ui/Section'
 import { Tag } from '../ui/Tag'
 import { cn } from '../../lib/cn'
 
@@ -360,7 +360,10 @@ function SideToc() {
     <aside className="hidden xl:sticky xl:top-24 xl:block">
       <nav
         aria-label="On this page"
-        className={cn('card p-3 sm:p-4', 'xl:max-h-[calc(100vh-7rem)] xl:overflow-auto')}
+        className={cn(
+          'rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5',
+          'xl:max-h-[calc(100vh-7rem)] xl:overflow-auto',
+        )}
       >
         <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
           On this page
@@ -426,27 +429,26 @@ export function ComponentDocPage({
   const reduceMotion = useReducedMotion()
 
   return (
-    <Section className="pt-10 pb-16 sm:pt-12 md:pt-20 md:pb-24">
-      <div className="min-w-0">
-        <Link
-          to="/components"
-          className="inline-flex min-h-9 touch-manipulation items-center gap-1.5 text-[13px] font-medium text-neutral-500 transition-colors hover:text-neutral-900"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          Components
-        </Link>
+    <div className="min-w-0 pb-8 sm:pb-10">
+      <Link
+        to="/components"
+        className="inline-flex min-h-9 touch-manipulation items-center gap-1.5 text-[13px] font-medium text-neutral-500 transition-colors hover:text-neutral-900"
+      >
+        <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+        Components
+      </Link>
 
-        <SectionHeader
-          className="mt-4 mb-6 sm:mt-6 sm:mb-8 md:mb-10"
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-        />
+      <SectionHeader
+        className="mt-4 mb-6 sm:mt-5 sm:mb-8 md:mb-10"
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+      />
 
-        <MobileToc id={`${slug}-mobile-toc`} />
+      <MobileToc id={`${slug}-mobile-toc`} />
 
-        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_220px] xl:items-start">
-          <main className="min-w-0 overflow-x-clip">
+      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-6 xl:items-start">
+        <main className="min-w-0 overflow-x-clip">
             <section className="mb-12 sm:mb-16 md:mb-20">
               <DocHeading id="variants" title="All variants" description={variants.description} />
               <Tag
@@ -521,9 +523,8 @@ export function ComponentDocPage({
             </section>
           </main>
 
-          <SideToc />
-        </div>
+        <SideToc />
       </div>
-    </Section>
+    </div>
   )
 }

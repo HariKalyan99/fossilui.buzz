@@ -1,0 +1,46 @@
+import {
+  Activity,
+  AppWindow,
+  Bell,
+  CircleAlert,
+  CreditCard,
+  GalleryHorizontal,
+  Info,
+  LayoutTemplate,
+  ListFilter,
+  Menu,
+  Minus,
+  MousePointerClick,
+  PanelTop,
+  Rows3,
+  TextCursorInput,
+  ToggleLeft,
+} from 'lucide-react'
+
+/**
+ * Shared Components catalog — index grid, docs sidebar, and mobile drawer.
+ * Order matches shipping / docs preference (Buttons first), not alphabetical.
+ */
+export const COMPONENT_NAV = [
+  { name: 'Buttons', count: '11 variants', href: '/components/buttons', icon: MousePointerClick },
+  { name: 'Cards', count: '8 variants', href: '/components/cards', icon: CreditCard },
+  { name: 'Modals', count: '8 variants', href: '/components/modals', icon: AppWindow },
+  { name: 'Inputs', count: '8 variants', href: '/components/inputs', icon: TextCursorInput },
+  { name: 'Navbars', count: '7 variants', href: '/components/navbars', icon: PanelTop },
+  { name: 'Hero blocks', count: '8 variants', href: '/components/heroes', icon: LayoutTemplate },
+  { name: 'Alerts', count: '8 variants', href: '/components/alerts', icon: CircleAlert },
+  { name: 'Toasts', count: '8 variants', href: '/components/toasts', icon: Bell },
+  { name: 'Tabs', count: '8 variants', href: '/components/tabs', icon: GalleryHorizontal },
+  { name: 'Accordion', count: '8 variants', href: '/components/accordion', icon: Rows3 },
+  { name: 'Dropdown', count: '8 variants', href: '/components/dropdown', icon: Menu },
+  { name: 'Select', count: '8 variants', href: '/components/select', icon: ListFilter },
+  { name: 'Tooltip', count: '8 variants', href: '/components/tooltip', icon: Info },
+  { name: 'Toggles', count: '8 variants', href: '/components/toggles', icon: ToggleLeft },
+  { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity, isNew: true },
+  { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus, isNew: true },
+]
+
+export const COMPONENT_NAV_TOTAL_VARIANTS = COMPONENT_NAV.reduce(
+  (sum, item) => sum + Number.parseInt(item.count, 10),
+  0,
+)

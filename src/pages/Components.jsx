@@ -2,53 +2,18 @@ import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  AppWindow,
   ArrowRight,
   ArrowUpRight,
   Check,
   Copy,
-  CreditCard,
-  Bell,
-  CircleAlert,
-  GalleryHorizontal,
-  Info,
-  LayoutTemplate,
-  Menu,
-  MousePointerClick,
-  PanelTop,
-  Rows3,
   Terminal,
-  TextCursorInput,
-  ListFilter,
-  Activity,
-  Minus,
-  ToggleLeft,
 } from 'lucide-react'
-import { Section } from '../components/ui/Section'
 import { Button } from '../components/ui/Button'
 import { Tag } from '../components/ui/Tag'
 import { RexMark } from '../components/RexMark'
 import { cn } from '../lib/cn'
 import { FOSSIL_UI_VERSION } from '../lib/release'
-
-const TEASERS = [
-  { name: 'Buttons', count: '11 variants', href: '/components/buttons', icon: MousePointerClick },
-  { name: 'Cards', count: '8 variants', href: '/components/cards', icon: CreditCard },
-  { name: 'Modals', count: '8 variants', href: '/components/modals', icon: AppWindow, isNew: true },
-  { name: 'Inputs', count: '8 variants', href: '/components/inputs', icon: TextCursorInput, isNew: true },
-  { name: 'Navbars', count: '7 variants', href: '/components/navbars', icon: PanelTop, isNew: true },
-  { name: 'Hero blocks', count: '8 variants', href: '/components/heroes', icon: LayoutTemplate, isNew: true },
-  { name: 'Alerts', count: '8 variants', href: '/components/alerts', icon: CircleAlert, isNew: true },
-  { name: 'Toasts', count: '8 variants', href: '/components/toasts', icon: Bell, isNew: true },
-  { name: 'Tabs', count: '8 variants', href: '/components/tabs', icon: GalleryHorizontal, isNew: true },
-  { name: 'Accordion', count: '8 variants', href: '/components/accordion', icon: Rows3, isNew: true },
-  { name: 'Dropdown', count: '8 variants', href: '/components/dropdown', icon: Menu, isNew: true },
-  { name: 'Select', count: '8 variants', href: '/components/select', icon: ListFilter, isNew: true },
-  { name: 'Tooltip', count: '8 variants', href: '/components/tooltip', icon: Info, isNew: true },
-  { name: 'Toggles', count: '8 variants', href: '/components/toggles', icon: ToggleLeft, isNew: true },
-  { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity, isNew: true },
-  { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus, isNew: true },
-]
+import { COMPONENT_NAV, COMPONENT_NAV_TOTAL_VARIANTS } from '../data/componentNav'
 
 const MotionLink = motion.create(Link)
 
@@ -74,7 +39,7 @@ const TeaserCard = memo(function TeaserCard({ name, count, href, icon: Icon, isN
       to={href}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.04, duration: 0.45 }}
+      transition={{ delay: index * 0.03, duration: 0.4 }}
       aria-label={`${name}, ${count}${isNew ? ', new' : ''}`}
       className={cn(
         'group relative flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white',
@@ -88,8 +53,8 @@ const TeaserCard = memo(function TeaserCard({ name, count, href, icon: Icon, isN
       <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br from-neutral-50 via-white to-indigo-50">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
         <div className="pointer-events-none absolute h-24 w-24 rounded-full bg-indigo-200/40 blur-2xl transition-opacity duration-300 group-hover:opacity-100 sm:opacity-60" />
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-neutral-200 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16">
-          <RexMark className="h-8 w-auto sm:h-9" />
+        <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-neutral-200 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-14 sm:w-14">
+          <RexMark className="h-7 w-auto sm:h-8" />
         </span>
       </div>
 
@@ -110,24 +75,7 @@ const TeaserCard = memo(function TeaserCard({ name, count, href, icon: Icon, isN
   )
 })
 
-const TeaserGrid = memo(function TeaserGrid() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55 }}
-      className="grid grid-cols-2 gap-3"
-    >
-      {TEASERS.map((t, i) => (
-        <TeaserCard key={t.name} {...t} index={i} />
-      ))}
-    </motion.div>
-  )
-})
-
 const INSTALL_COMMAND = 'npm install @fossilui/react lucide-react'
-
-const TOTAL_VARIANTS = TEASERS.reduce((sum, t) => sum + Number.parseInt(t.count, 10), 0)
 
 const HIGHLIGHTS = [
   'Lightweight & tree-shakeable',
@@ -173,52 +121,66 @@ function InstallCommand() {
 
 export default function Components() {
   return (
-    <Section className="pt-12 md:pt-20">
-      <div className="grid gap-12 md:grid-cols-2 items-center">
-        <div className="min-w-0">
-          <Tag tone="accent">Now on npm · v{FOSSIL_UI_VERSION}</Tag>
-          <h1 className="mt-4 text-3xl min-[380px]:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-neutral-900 text-balance">
-            A library of polished, animated components.
-          </h1>
-          <p className="mt-4 text-neutral-600 max-w-md leading-relaxed">
-            {TOTAL_VARIANTS}+ variants across buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, tooltips, and toggles.{' '}
-            <span className="font-medium text-neutral-900">Lightweight by design</span> — pure CSS and native
-            browser animations, so you only ship the components you import.
-          </p>
+    <div className="min-w-0 pb-4">
+      <Tag tone="accent">Now on npm · v{FOSSIL_UI_VERSION}</Tag>
+      <h1 className="mt-4 text-3xl min-[380px]:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-neutral-900 text-balance">
+        A library of polished, animated components.
+      </h1>
+      <p className="mt-4 max-w-2xl text-neutral-600 leading-relaxed">
+        {COMPONENT_NAV_TOTAL_VARIANTS}+ variants across buttons, cards, modals, inputs, navbars, heroes,
+        alerts, toasts, tabs, accordion, dropdown, select, tooltip, toggles, status, and quiet.{' '}
+        <span className="font-medium text-neutral-900">Lightweight by design</span> — pure CSS and native
+        browser animations, so you only ship the components you import.
+      </p>
 
-          <div className="mt-6">
-            <InstallCommand />
-          </div>
-
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-neutral-500">
-            {HIGHLIGHTS.map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-indigo-500" strokeWidth={2} />
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button as={Link} to="/components/buttons" variant="primary" size="md">
-              Explore components
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-            <Button
-              as="a"
-              href="https://www.npmjs.com/org/fossilui"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="ghost"
-              size="md"
-            >
-              View on npm
-            </Button>
-          </div>
-        </div>
-
-        <TeaserGrid />
+      <div className="mt-6">
+        <InstallCommand />
       </div>
-    </Section>
+
+      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-neutral-500">
+        {HIGHLIGHTS.map((item) => (
+          <li key={item} className="inline-flex items-center gap-1.5">
+            <Check className="h-3.5 w-3.5 text-indigo-500" strokeWidth={2} />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Button as={Link} to="/components/buttons" variant="primary" size="md">
+          Explore components
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Button>
+        <Button
+          as="a"
+          href="https://www.npmjs.com/org/fossilui"
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="ghost"
+          size="md"
+        >
+          View on npm
+        </Button>
+      </div>
+
+      <div id="catalog" className="mt-12 scroll-mt-28 sm:mt-14">
+        <div className="mb-5 flex items-end justify-between gap-3">
+          <h2 className="text-lg font-semibold tracking-tight text-neutral-900 sm:text-xl">
+            All families
+          </h2>
+          <p className="text-[12px] text-neutral-500">{COMPONENT_NAV.length} packages</p>
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3 sm:gap-4"
+        >
+          {COMPONENT_NAV.map((t, i) => (
+            <TeaserCard key={t.name} {...t} index={i} />
+          ))}
+        </motion.div>
+      </div>
+    </div>
   )
 }
