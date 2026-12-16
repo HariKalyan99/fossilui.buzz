@@ -8,6 +8,7 @@ import { SmoothScroll } from './components/SmoothScroll'
 import { LeadMagnet } from './components/LeadMagnet'
 import DinoLoader from './components/loader/DinoLoader'
 import { LoadingScreen, hasModelAlreadyLoaded } from './components/loader/LoadingScreen'
+import { ComponentsDocsLayout } from './components/docs/ComponentsDocsLayout'
 import { getTemplate } from './data/templates'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -172,10 +173,13 @@ function RouteSeo() {
 
 function AnimatedRoutes() {
   const location = useLocation()
+  // Keep the Components docs shell mounted while moving between families.
+  const routeKey = location.pathname.startsWith('/components') ? 'components' : location.pathname
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={location.pathname}
+        key={routeKey}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -185,35 +189,37 @@ function AnimatedRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/templates" element={<Templates />} />
           <Route path="/templates/:slug" element={<TemplateDetail />} />
-          <Route path="/components" element={<Components />} />
-          <Route path="/components/buttons" element={<Buttons />} />
-          <Route path="/components/cards" element={<Cards />} />
-          <Route path="/components/modals" element={<Modals />} />
-          <Route path="/components/inputs" element={<Inputs />} />
-          <Route path="/components/navbars" element={<Navbars />} />
-          <Route path="/components/heroes" element={<Heroes />} />
-          <Route path="/components/alerts" element={<Alerts />} />
-          <Route path="/components/toasts" element={<Toasts />} />
-          <Route path="/components/tabs" element={<Tabs />} />
-          <Route path="/components/accordion" element={<Accordion />} />
-          <Route path="/components/dropdown" element={<Dropdown />} />
-          <Route path="/components/select" element={<Select />} />
-          <Route path="/components/tooltip" element={<Tooltip />} />
-          <Route path="/components/toggles" element={<Toggles />} />
-          <Route path="/components/switch" element={<Navigate to="/components/toggles" replace />} />
-          <Route path="/components/checkbox" element={<Navigate to="/components/toggles" replace />} />
-          <Route path="/components/radio" element={<Navigate to="/components/toggles" replace />} />
-          <Route path="/components/status" element={<Status />} />
-          <Route path="/components/badge" element={<Navigate to="/components/status" replace />} />
-          <Route path="/components/progress" element={<Navigate to="/components/status" replace />} />
-          <Route path="/components/skeleton" element={<Navigate to="/components/status" replace />} />
-          <Route path="/components/quiet" element={<Quiet />} />
-          <Route path="/components/divider" element={<Navigate to="/components/quiet" replace />} />
-          <Route path="/components/tag" element={<Navigate to="/components/quiet" replace />} />
-          <Route path="/components/avatar" element={<Navigate to="/components/quiet" replace />} />
-          <Route path="/components/breadcrumb" element={<Navigate to="/components/quiet" replace />} />
-          <Route path="/components/pagination" element={<Navigate to="/components/quiet" replace />} />
-          <Route path="/components/empty" element={<Navigate to="/components/quiet" replace />} />
+          <Route path="/components" element={<ComponentsDocsLayout />}>
+            <Route index element={<Components />} />
+            <Route path="buttons" element={<Buttons />} />
+            <Route path="cards" element={<Cards />} />
+            <Route path="modals" element={<Modals />} />
+            <Route path="inputs" element={<Inputs />} />
+            <Route path="navbars" element={<Navbars />} />
+            <Route path="heroes" element={<Heroes />} />
+            <Route path="alerts" element={<Alerts />} />
+            <Route path="toasts" element={<Toasts />} />
+            <Route path="tabs" element={<Tabs />} />
+            <Route path="accordion" element={<Accordion />} />
+            <Route path="dropdown" element={<Dropdown />} />
+            <Route path="select" element={<Select />} />
+            <Route path="tooltip" element={<Tooltip />} />
+            <Route path="toggles" element={<Toggles />} />
+            <Route path="switch" element={<Navigate to="/components/toggles" replace />} />
+            <Route path="checkbox" element={<Navigate to="/components/toggles" replace />} />
+            <Route path="radio" element={<Navigate to="/components/toggles" replace />} />
+            <Route path="status" element={<Status />} />
+            <Route path="badge" element={<Navigate to="/components/status" replace />} />
+            <Route path="progress" element={<Navigate to="/components/status" replace />} />
+            <Route path="skeleton" element={<Navigate to="/components/status" replace />} />
+            <Route path="quiet" element={<Quiet />} />
+            <Route path="divider" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="tag" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="avatar" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="breadcrumb" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="pagination" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="empty" element={<Navigate to="/components/quiet" replace />} />
+          </Route>
           <Route path="/code" element={<Navigate to="/templates" replace />} />
           <Route path="/docs" element={<Docs />} />
           <Route path="/contact" element={<Contact />} />
