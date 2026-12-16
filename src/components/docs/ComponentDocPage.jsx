@@ -6,6 +6,7 @@ import { CopySnippetButton } from '../buttons/CopySnippetButton'
 import { CodeEditor } from '../code/CodeEditor'
 import { SectionHeader } from '../ui/Section'
 import { Tag } from '../ui/Tag'
+import { getFamilyPackages, RECENT_UPDATES } from '../../data/docsAside'
 import { cn } from '../../lib/cn'
 
 const DOC_NAV = [
@@ -355,35 +356,101 @@ function MobileToc({ id }) {
   )
 }
 
-function SideToc() {
+function NpmIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className}>
+      <path
+        fill="#CB3837"
+        d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"
+      />
+    </svg>
+  )
+}
+
+function SideRail({ slug }) {
+  const packages = getFamilyPackages(slug)
+
   return (
     <aside className="hidden xl:sticky xl:top-24 xl:block">
-      <nav
-        aria-label="On this page"
-        className={cn(
-          'rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5',
-          'xl:max-h-[calc(100vh-7rem)] xl:overflow-auto',
-        )}
-      >
-        <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
-          On this page
-        </p>
-        <ul className="flex gap-2 overflow-x-auto pb-1 xl:flex-col xl:overflow-visible">
-          {DOC_NAV.map((item) => (
-            <li key={item.id} className="shrink-0 xl:shrink">
-              <a
-                href={`#${item.id}`}
-                className={cn(
-                  'block rounded-md border border-neutral-200 bg-white px-3 py-2 text-[12px] font-medium text-neutral-600',
-                  'transition-colors hover:border-neutral-300 hover:text-neutral-900 active:bg-neutral-50',
-                )}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="xl:max-h-[calc(100vh-7rem)] xl:space-y-4 xl:overflow-auto xl:overscroll-contain xl:pr-0.5">
+        <nav
+          aria-label="On this page"
+          className="rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5"
+        >
+          <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+            On this page
+          </p>
+          <ul className="flex flex-col gap-1.5">
+            {DOC_NAV.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={cn(
+                    'block rounded-md border border-neutral-200 bg-white px-3 py-2 text-[12px] font-medium text-neutral-600',
+                    'transition-colors hover:border-neutral-300 hover:text-neutral-900 active:bg-neutral-50',
+                  )}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <section
+          aria-label="Recent updates"
+          className="rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5"
+        >
+          <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+            Recent updates
+          </p>
+          <ul className="space-y-3 px-1">
+            {RECENT_UPDATES.map((item) => (
+              <li key={item.title}>
+                <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-neutral-400">
+                  {item.date}
+                </p>
+                <p className="mt-0.5 text-[12px] font-medium text-neutral-900">{item.title}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-neutral-500">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-label="Packages on npm"
+          className="rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5"
+        >
+          <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+            Packages on npm
+          </p>
+          <ul className="space-y-1">
+            {packages.map((item) => (
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    'flex items-center justify-between gap-2 rounded-md px-1 py-1',
+                    'transition-colors hover:bg-neutral-50',
+                  )}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <NpmIcon className="h-3.5 w-3.5 shrink-0 rounded-[2px]" />
+                    <span className="min-w-0 truncate font-mono text-[11px] text-neutral-800">
+                      {item.name}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] tabular-nums text-neutral-500">
+                    {item.version}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </aside>
   )
 }
@@ -447,7 +514,7 @@ export function ComponentDocPage({
 
       <MobileToc id={`${slug}-mobile-toc`} />
 
-      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-6 xl:items-start">
+      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-6 xl:items-start">
         <main className="min-w-0 overflow-x-clip">
             <section className="mb-12 sm:mb-16 md:mb-20">
               <DocHeading id="variants" title="All variants" description={variants.description} />
@@ -523,7 +590,7 @@ export function ComponentDocPage({
             </section>
           </main>
 
-        <SideToc />
+        <SideRail slug={slug} />
       </div>
     </div>
   )

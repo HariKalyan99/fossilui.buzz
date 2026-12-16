@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, Sparkles, X } from 'lucide-react'
 import { COMPONENT_NAV } from '../../data/componentNav'
 import { cn } from '../../lib/cn'
 
@@ -15,9 +15,25 @@ function FamilyNavList({ onNavigate, className }) {
 
   return (
     <nav aria-label="Component families" className={className}>
-      <p className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
-        Components
-      </p>
+      <div
+        className={cn(
+          'mb-2 flex min-h-9 items-center gap-2.5 rounded-md px-2.5 py-1.5',
+          'border border-indigo-200/70 bg-indigo-50',
+        )}
+      >
+        <span
+          className={cn(
+            'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center',
+            'text-indigo-600',
+          )}
+          aria-hidden
+        >
+          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.25} />
+        </span>
+        <p className="min-w-0 text-[12px] font-semibold leading-tight tracking-tight text-indigo-950">
+          Micro animated components
+        </p>
+      </div>
       <ul className="space-y-0.5">
         {COMPONENT_NAV.map((item) => {
           const Icon = item.icon
@@ -132,9 +148,12 @@ function MobileComponentsDrawer({ open, onClose, titleId }) {
             )}
           >
             <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4">
-              <p id={titleId} className="text-[14px] font-semibold text-neutral-900">
-                Browse components
-              </p>
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-indigo-600" strokeWidth={2.25} aria-hidden />
+                <p id={titleId} className="truncate text-[14px] font-semibold text-neutral-900">
+                  Micro animated components
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={onClose}
@@ -172,7 +191,7 @@ export function ComponentsDocsLayout() {
   return (
     <div className="relative min-w-0 pb-16 md:pb-20">
       <div className="border-b border-neutral-200/90 bg-white/90 lg:hidden">
-        <div className="container-page flex h-12 items-center justify-between gap-3">
+        <div className="flex h-12 items-center justify-between gap-3 px-4 sm:px-6 md:px-8">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -197,8 +216,8 @@ export function ComponentsDocsLayout() {
         titleId={titleId}
       />
 
-      <div className="container-page pt-6 sm:pt-8 lg:pt-10">
-        <div className="grid min-w-0 gap-8 lg:grid-cols-[13.5rem_minmax(0,1fr)] xl:grid-cols-[14.5rem_minmax(0,1fr)] lg:gap-10">
+      <div className="w-full px-4 pt-6 sm:px-6 sm:pt-8 md:px-8 lg:px-10 lg:pt-10">
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 xl:gap-10">
           <aside className="hidden min-w-0 lg:block">
             <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pr-1">
               <FamilyNavList />
