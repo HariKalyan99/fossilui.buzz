@@ -66,11 +66,6 @@ const FamilyCard = memo(function FamilyCard({ name, count, href, icon: Icon, isN
           <span className="truncate text-[14px] font-semibold tracking-tight text-neutral-900">
             {name}
           </span>
-          {isNew ? (
-            <span className="shrink-0 rounded bg-indigo-50 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-indigo-600">
-              New
-            </span>
-          ) : null}
         </div>
         <p className="mt-0.5 text-[12px] text-neutral-500">{count}</p>
       </div>
@@ -79,6 +74,26 @@ const FamilyCard = memo(function FamilyCard({ name, count, href, icon: Icon, isN
         className="h-4 w-4 shrink-0 text-neutral-300 transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-800"
         strokeWidth={2}
       />
+
+      {isNew ? (
+        <span
+          aria-hidden
+          className={cn(
+            'pointer-events-none absolute -right-px -top-px overflow-hidden rounded-tr-xl',
+            'h-10 w-10',
+          )}
+        >
+          <span
+            className={cn(
+              'absolute right-[-1.15rem] top-[0.35rem] w-[4.25rem] rotate-45',
+              'bg-indigo-500 py-0.5 text-center text-[8px] font-bold uppercase tracking-[0.12em] text-white',
+              'shadow-sm',
+            )}
+          >
+            New
+          </span>
+        </span>
+      ) : null}
     </MotionLink>
   )
 })

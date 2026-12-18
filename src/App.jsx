@@ -31,6 +31,7 @@ const Tooltip = lazy(() => import('./pages/Tooltip'))
 const Toggles = lazy(() => import('./pages/Toggles'))
 const Status = lazy(() => import('./pages/Status'))
 const Quiet = lazy(() => import('./pages/Quiet'))
+const Overlays = lazy(() => import('./pages/Overlays'))
 const Docs = lazy(() => import('./pages/Docs'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -135,6 +136,16 @@ function RouteSeo() {
     title = 'Quiet - Fossil UI'
     description =
       'Animated dividers, tags, avatars, breadcrumbs, pagination, and empty states from @fossilui/react — eight curated quiet variants.'
+  } else if (
+    path === '/components/overlays' ||
+    path === '/components/popover' ||
+    path === '/components/context-menu' ||
+    path === '/components/popconfirm' ||
+    path === '/components/hover-card'
+  ) {
+    title = 'Overlays - Fossil UI'
+    description =
+      'Animated popovers, context menus, popconfirms, and hover cards from @fossilui/react — eight curated overlay variants.'
   } else if (path === '/docs') {
     title = 'Docs - Fossil UI'
     description = 'Get Fossil UI templates running fast with install, local run, and customization guides.'
@@ -219,6 +230,11 @@ function AnimatedRoutes() {
             <Route path="breadcrumb" element={<Navigate to="/components/quiet" replace />} />
             <Route path="pagination" element={<Navigate to="/components/quiet" replace />} />
             <Route path="empty" element={<Navigate to="/components/quiet" replace />} />
+            <Route path="overlays" element={<Overlays />} />
+            <Route path="popover" element={<Navigate to="/components/overlays" replace />} />
+            <Route path="context-menu" element={<Navigate to="/components/overlays" replace />} />
+            <Route path="popconfirm" element={<Navigate to="/components/overlays" replace />} />
+            <Route path="hover-card" element={<Navigate to="/components/overlays" replace />} />
           </Route>
           <Route path="/code" element={<Navigate to="/templates" replace />} />
           <Route path="/docs" element={<Docs />} />

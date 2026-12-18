@@ -2,16 +2,16 @@
 
 ![FossilUI logo](./public/Rex.svg)
 
-> Free, production-ready UI templates for modern developers.
+> Free templates and micro-animated components for modern developers.
 
-FossilUI is a developer-first platform for discovering, previewing, and learning from real UI templates. Every template ships with a live deployment, browseable source code, and a public GitHub repository — no sign-up, no paywall.
+FossilUI is a developer-first platform for cloning page templates and installing animated React components. Templates ship with a live deployment, browseable source, and a public GitHub repo. Components ship on npm as `@fossilui/react` (and standalone family packages) — no sign-up, no paywall.
 
 ## What's inside
 
 This repository contains:
 
-- **The FossilUI platform** (this folder) — a React + Vite + Tailwind app that powers the catalog, previews, and code viewer.
-- **[@fossilui/react](./packages/fossil-ui)** (npm **0.9.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, status (badge / progress / skeleton), and quiet (divider / tag / avatar / breadcrumb / pagination / empty). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/select`, `@fossilui/badge`, `@fossilui/divider`, and the rest under `packages/`).
+- **The FossilUI platform** (this folder) — a React + Vite + Tailwind app that powers the template catalog, component docs, live configurators, and code viewer.
+- **[@fossilui/react](./packages/fossil-ui)** (npm **0.10.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, status (badge / progress / skeleton), quiet (divider / tag / avatar / breadcrumb / pagination / empty), and overlays (popover / context menu / popconfirm / hover card). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/popover`, `@fossilui/divider`, and the rest under `packages/`).
 - **Standalone templates** — each is a self-contained React + Vite + Tailwind project with its own `package.json` and deployment.
 
 ```
@@ -45,12 +45,13 @@ fossilUI/
 
 | Path                   | Page                                                  |
 | ---------------------- | ----------------------------------------------------- |
-| `/`                    | Home — hero, featured templates, categories, trust    |
+| `/`                    | Home — templates + components, featured families      |
 | `/templates`           | Templates grid (search + category filter)             |
 | `/templates/:slug`     | Detail — live preview + CodeMirror file viewer        |
-| `/components`          | Component library — buttons through radios (tabs, dropdown, select, switch, and more) |
+| `/components`          | Component library index (all families)                |
+| `/components/*`        | Family docs — variants, configurator, API             |
 | `/code`                | Alias to `/templates`                                 |
-| `/docs`                | Quick Start + FossilUI Docs (intro, features, FAQ)    |
+| `/docs`                | Quick start for templates + components, FAQ           |
 | `/contact`             | Contact form                                          |
 
 ## Local development

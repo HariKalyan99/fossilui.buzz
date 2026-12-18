@@ -1,8 +1,10 @@
 # @fossilui/react
 
-Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, and empty states. Motions are CSS and the Web Animations API — no animation library to install.
+Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, empty states, popovers, context menus, popconfirms, and hover cards. Motions are CSS and the Web Animations API — no animation library to install.
 
 Live docs and configurators: https://fossilui.buzz/components
+
+**0.10.0** adds **overlays** — popover, context menu, popconfirm, and hover card as one curated family of eight variants, with standalone `@fossilui/popover`, `@fossilui/context-menu`, `@fossilui/popconfirm`, and `@fossilui/hover-card`.
 
 **0.9.0** adds **quiet** — divider, tag, avatar, breadcrumb, pagination, and empty as one curated family of eight variants, with standalone `@fossilui/divider`, `@fossilui/tag`, `@fossilui/avatar`, `@fossilui/breadcrumb`, `@fossilui/pagination`, and `@fossilui/empty`.
 
@@ -29,6 +31,7 @@ import {
   Input,
   Modal,
   Badge,
+  Popover,
   Progress,
   Select,
   Skeleton,
@@ -45,6 +48,9 @@ import {
 <Select motion="fade" placeholder="Framework" defaultValue="react" items={[{ value: 'react', label: 'React' }]} />
 <Badge motion="dot" tone="success">Live</Badge>
 <Progress motion="grow" value={64} />
+<Popover motion="pop" trigger="Share" title="Share project">
+  Anyone with the link can view this board.
+</Popover>
 <Tooltip motion="fade" content="Copy link">
   <button type="button">Share</button>
 </Tooltip>
@@ -114,8 +120,18 @@ Import everything from `@fossilui/react`, or one family from its path. Every fam
 | Badge | `@fossilui/react/badge` | `@fossilui/badge` | [/components/status](https://fossilui.buzz/components/status) |
 | Progress | `@fossilui/react/progress` | `@fossilui/progress` | [/components/status](https://fossilui.buzz/components/status) |
 | Skeleton | `@fossilui/react/skeleton` | `@fossilui/skeleton` | [/components/status](https://fossilui.buzz/components/status) |
+| Divider | `@fossilui/react/divider` | `@fossilui/divider` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Tag | `@fossilui/react/tag` | `@fossilui/tag` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Avatar | `@fossilui/react/avatar` | `@fossilui/avatar` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Breadcrumb | `@fossilui/react/breadcrumb` | `@fossilui/breadcrumb` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Pagination | `@fossilui/react/pagination` | `@fossilui/pagination` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Empty | `@fossilui/react/empty` | `@fossilui/empty` | [/components/quiet](https://fossilui.buzz/components/quiet) |
+| Popover | `@fossilui/react/popover` | `@fossilui/popover` | [/components/overlays](https://fossilui.buzz/components/overlays) |
+| Context menu | `@fossilui/react/context-menu` | `@fossilui/context-menu` | [/components/overlays](https://fossilui.buzz/components/overlays) |
+| Popconfirm | `@fossilui/react/popconfirm` | `@fossilui/popconfirm` | [/components/overlays](https://fossilui.buzz/components/overlays) |
+| Hover card | `@fossilui/react/hover-card` | `@fossilui/hover-card` | [/components/overlays](https://fossilui.buzz/components/overlays) |
 
-Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`, `Badge`, `Progress`, `Skeleton`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`. Status is curated like toggles: eight docs variants across badge, progress, and skeleton.
+Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`, `Badge`, `Progress`, `Skeleton`, `Divider`, `Tag`, `Avatar`, `Breadcrumb`, `Pagination`, `Empty`, `Popover`, `ContextMenu`, `Popconfirm`, `HoverCard`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`. Status, quiet, and overlays are curated like toggles: eight docs variants across the atomic packages in each family.
 
 | Family | `motion` values | Default |
 | --- | --- | --- |
@@ -138,6 +154,16 @@ Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`,
 | Badge | `pulse` `shine` `dot` `glow` | `pulse` |
 | Progress | `grow` `stripe` `indeterminate` | `grow` |
 | Skeleton | `pulse` `shimmer` | `pulse` |
+| Divider | `glow` `sweep` | `glow` |
+| Tag | `pulse` `glow` | `pulse` |
+| Avatar | `ring` `halo` | `ring` |
+| Breadcrumb | `dot` | `dot` |
+| Pagination | `pill` | `pill` |
+| Empty | `pulse` | `pulse` |
+| Popover | `pop` `glow` | `pop` |
+| Context menu | `wipe` `rise` | `wipe` |
+| Popconfirm | `pulse` `scale` | `pulse` |
+| Hover card | `lift` `grow` | `lift` |
 
 Switch, Checkbox, and Radio also take `color`: `neutral` `indigo` `blue` `pink` `red` `green` `amber`. It tints the on-state track, fill, pulse, and glow. Omit it for the motion defaults (neutral black, or indigo for glow / pulse / pop).
 

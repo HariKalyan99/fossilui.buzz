@@ -160,7 +160,10 @@ export function ComponentConfigurator({ schema }) {
       <div
         className={cn(
           'relative isolate flex min-h-[12rem] flex-col items-center justify-center rounded-lg',
-          'overflow-hidden border border-dashed border-neutral-200 bg-neutral-50/90 p-4 sm:min-h-[14rem] sm:p-6',
+          'border border-dashed border-neutral-200 bg-neutral-50/90 p-4 sm:min-h-[14rem] sm:p-6',
+          schema.previewClassName?.includes('overflow-visible')
+            ? 'overflow-visible'
+            : 'overflow-hidden',
           schema.previewClassName,
         )}
       >

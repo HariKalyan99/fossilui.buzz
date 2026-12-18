@@ -1,7 +1,7 @@
 {
   "name": "@fossilui/react",
-  "version": "0.9.0",
-  "description": "Animated React components from Fossil UI \u2014 buttons, cards, modals, inputs, navbars, hero blocks, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, and empty states.",
+  "version": "0.10.0",
+  "description": "Animated React components from Fossil UI — buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, status, quiet utilities, and overlays (popover, context menu, popconfirm, hover card).",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -44,7 +44,11 @@
     "avatar",
     "breadcrumb",
     "pagination",
-    "empty"
+    "empty",
+    "popover",
+    "context-menu",
+    "popconfirm",
+    "hover-card"
   ],
   "files": [
     "dist",
@@ -137,6 +141,18 @@
     },
     "./empty": {
       "import": "./dist/empty/index.js"
+    },
+    "./popover": {
+      "import": "./dist/popover/index.js"
+    },
+    "./context-menu": {
+      "import": "./dist/context-menu/index.js"
+    },
+    "./popconfirm": {
+      "import": "./dist/popconfirm/index.js"
+    },
+    "./hover-card": {
+      "import": "./dist/hover-card/index.js"
     }
   },
   "scripts": {

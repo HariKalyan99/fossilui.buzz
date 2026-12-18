@@ -24,6 +24,11 @@ import { Tag } from "../components/ui/Tag";
 import { TemplateCard } from "../components/TemplateCard";
 import { GithubIcon } from "../components/icons/Brand";
 import { TEMPLATES, CATEGORIES } from "../data/templates";
+import {
+  COMPONENT_NAV,
+  COMPONENT_NAV_TOTAL_VARIANTS,
+} from "../data/componentNav";
+import { FOSSIL_UI_VERSION } from "../lib/release";
 import { DINO_FACTS } from "../data/dinoFacts";
 import { Hero3D } from "../components/Hero3D";
 import { RexMark } from "../components/RexMark";
@@ -39,33 +44,38 @@ const CATEGORY_ICONS = {
   Fitness: Dumbbell,
 };
 
+const FEATURED_FAMILIES = COMPONENT_NAV.slice(0, 6);
+
 const STATS = [
   { value: String(TEMPLATES.length), label: "Production templates" },
-  { value: "100%", label: "Unlimited demos" },
+  {
+    value: String(COMPONENT_NAV.length),
+    label: "Component families",
+  },
+  { value: `${COMPONENT_NAV_TOTAL_VARIANTS}+`, label: "Motion variants" },
   { value: "0", label: "Lock-in" },
-  { value: "∞", label: "Reuse" },
 ];
 
 const FEATURES = [
   {
     icon: Code2,
     title: "Real source, not screenshots",
-    desc: "Browse every file with CodeMirror 6. Copy what you need, leave what you don't.",
+    desc: "Clone full-page templates or open every component family — copy the bits you need.",
   },
   {
     icon: Zap,
     title: "Live previews",
-    desc: "Open a working deployment for any template in one click — no install required.",
+    desc: "Open a working template demo, or tweak motion on-page with each family's configurator.",
   },
   {
     icon: Layers,
-    title: "Composable patterns",
-    desc: "Sections and components that hold up across portfolio, SaaS, dashboard and shop.",
+    title: "Templates + npm components",
+    desc: "Ship a starter page, or install @fossilui/react for micro-animated primitives in any React app.",
   },
   {
     icon: Box,
     title: "Modern stack",
-    desc: "React, Vite, Tailwind, Framer Motion, GSAP, Three.js — predictable and easy to extend.",
+    desc: "React, Vite, and Tailwind throughout. Templates may add motion libs; components stay CSS-first.",
   },
 ];
 
@@ -160,7 +170,8 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[12px] text-neutral-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-[pulse-soft_2s_ease-in-out_infinite]" />
-                  v1 — {TEMPLATES.length} free templates available now
+                  v{FOSSIL_UI_VERSION} — {TEMPLATES.length} templates ·{" "}
+                  {COMPONENT_NAV.length} component families
                 </motion.div>
               </div>
 
@@ -184,12 +195,8 @@ export default function Home() {
                 transition={{ delay: 0.1, duration: 0.5 }}
                 className="mt-6 max-w-xl text-[16px] md:text-[17px] leading-[1.6] text-neutral-600"
               >
-                Production-ready templates and components with real source code.
-                <br />
-                Plug, play, and ship fast with React, Tailwind, and modern
-                tooling.
-                <br />
-                Backend dev bonus: focus on logic and DB, not UI setup.
+                Free page templates you clone, plus micro-animated components on
+                npm — both with real source and live previews.
               </motion.p>
 
               <motion.div
@@ -202,12 +209,16 @@ export default function Home() {
                   Browse templates
                   <ArrowRight className="h-4 w-4" />
                 </Button>
+                <Button as={Link} to="/components" variant="secondary" size="lg">
+                  Browse components
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
                 <Button
                   as="a"
                   href="https://github.com/HariKalyan99/fossilui.buzz"
                   target="_blank"
                   rel="noreferrer"
-                  variant="secondary"
+                  variant="outline"
                   size="lg"
                 >
                   <GithubIcon className="h-4 w-4" />
@@ -226,9 +237,9 @@ export default function Home() {
                   MIT licensed
                 </span>
                 <span className="hidden sm:inline-block h-3 w-px bg-neutral-200" />
-                <span>Built with React + Tailwind</span>
+                <span>React + Tailwind</span>
                 <span className="hidden sm:inline-block h-3 w-px bg-neutral-200" />
-                <span>No sign-up required</span>
+                <span>@fossilui/react on npm</span>
               </motion.div>
             </div>
           </div>
@@ -289,6 +300,61 @@ export default function Home() {
       <Section className="border-t border-neutral-200 bg-neutral-50/40">
         <div data-reveal>
           <SectionHeader
+            eyebrow="Components"
+            title="Micro-animated families on npm"
+            description={
+              <>
+                Install{" "}
+                <code className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[13px] text-neutral-800">
+                  @fossilui/react
+                </code>{" "}
+                — {COMPONENT_NAV_TOTAL_VARIANTS}+ variants across{" "}
+                {COMPONENT_NAV.length} families, with live configurators and
+                copy-ready snippets.
+              </>
+            }
+          />
+        </div>
+        <div className="grid min-w-0 gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_FAMILIES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="card card-hover group relative flex min-w-0 items-center gap-3 p-4"
+                data-reveal
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-neutral-800 transition-colors group-hover:bg-neutral-900 group-hover:text-white">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[15px] font-medium text-neutral-900">
+                    {item.name}
+                  </div>
+                  <div className="mt-0.5 text-[12px] text-neutral-500">
+                    {item.count}
+                  </div>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-neutral-300 transition-colors group-hover:text-neutral-800" />
+              </Link>
+            );
+          })}
+        </div>
+        <div className="mt-12 flex flex-wrap justify-center gap-3" data-reveal>
+          <Button as={Link} to="/components" variant="secondary" size="md">
+            Browse all components
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
+          <Button as={Link} to="/docs#components-install" variant="outline" size="md">
+            Install guide
+          </Button>
+        </div>
+      </Section>
+
+      <Section className="border-t border-neutral-200">
+        <div data-reveal>
+          <SectionHeader
             eyebrow="Categories"
             title="Find something for every product"
             description="From editorial portfolios and SaaS launches to dashboards, shops and gyms. Pick your starting point and tailor it from there."
@@ -330,7 +396,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Why FossilUI"
             title="Designed to be developer-first"
-            description="No sign-ups, no paywalls, no inflated marketing. Just clean source code and live previews you can use today."
+            description="No sign-ups, no paywalls. Clone a template or install a component family — clean source and live previews either way."
           />
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -352,27 +418,31 @@ export default function Home() {
           className="mt-6 rounded-xl border border-indigo-100 bg-indigo-50/70 px-5 py-4 text-[13.5px] md:text-[14px] text-indigo-900"
           data-reveal
         >
-          Plug-and-play by design: use ready sections, wire your data, and ship
-          faster. Backend dev bonus: keep your focus on logic, APIs, and DB
-          schemas — your UI setup can stay simple and effective.
+          Plug-and-play by design: clone a page starter or drop in a named
+          variant from npm, wire your data, and ship. Backend bonus — keep focus
+          on logic and APIs while UI stays simple.
         </div>
       </Section>
 
       <Section className="border-t border-neutral-200">
-        <div className="relative card overflow-hidden p-10 md:p-14" data-reveal>
+        <div className="relative card overflow-hidden p-8 sm:p-10 md:p-14" data-reveal>
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" />
-          <div className="relative max-w-2xl">
+          <div className="relative max-w-2xl min-w-0">
             <Tag tone="accent">Open source</Tag>
-            <h3 className="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-neutral-900">
+            <h3 className="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-neutral-900 text-balance">
               Build something developers will love.
             </h3>
             <p className="mt-3 text-neutral-600 max-w-xl">
-              Star FossilUI on GitHub to support the project — and grab the
-              templates you need without signing up.
+              Star FossilUI on GitHub — then grab free templates or install
+              micro-animated components. No sign-up either way.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button as={Link} to="/templates" variant="primary" size="lg">
                 Browse templates
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button as={Link} to="/components" variant="secondary" size="lg">
+                Browse components
                 <ArrowRight className="h-4 w-4" />
               </Button>
               <Button

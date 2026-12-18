@@ -9,10 +9,16 @@ function enterFrom(_hidden, shown) {
   return shown
 }
 
-/** @param {string} motion @param {'dropdown' | 'tooltip'} kind */
+/** @param {string} motion @param {'dropdown' | 'tooltip' | 'overlays'} kind */
 export function overlayMotionClasses(motion, kind = 'dropdown') {
-  const map = kind === 'tooltip' ? TOOLTIP_MOTION_STYLES : DROPDOWN_MOTION_STYLES
-  const style = map[motion] ?? map[kind === 'tooltip' ? 'fade' : 'fade']
+  const map =
+    kind === 'tooltip'
+      ? TOOLTIP_MOTION_STYLES
+      : kind === 'overlays'
+        ? OVERLAYS_MOTION_STYLES
+        : DROPDOWN_MOTION_STYLES
+  const fallback = kind === 'tooltip' ? 'fade' : kind === 'overlays' ? 'pop' : 'fade'
+  const style = map[motion] ?? map[fallback]
   return {
     transition: style.transition,
     closed: style.hidden,
@@ -96,4 +102,28 @@ export const TOOLTIP_MOTION_STYLES = {
       'opacity-100 translate-y-0 shadow-[0_10px_24px_-12px_rgba(15,23,42,0.35)]',
     ),
   },
+}
+
+/** Phase 9 rich overlays — popover / menu / confirm / hover card. */
+export const OVERLAYS_MOTION_STYLES = {
+  pop: DROPDOWN_MOTION_STYLES.pop,
+  glow: {
+    transition: `${TRANSITION_MOTION} delay-[var(--fossil-delay,0ms)] duration-[var(--fossil-duration,280ms)] ease-[var(--fossil-ease,var(--fossil-ease-spring))] motion-reduce:transition-none`,
+    hidden:
+      'pointer-events-none origin-top opacity-0 scale-95 shadow-none ring-0 ring-transparent',
+    shown: enterFrom(
+      'opacity-0 scale-95 shadow-none ring-0',
+      'opacity-100 scale-100 shadow-[0_16px_40px_-18px_rgba(79,70,229,0.45)] ring-2 ring-indigo-400/40',
+    ),
+  },
+  wipe: DROPDOWN_MOTION_STYLES.wipe,
+  rise: DROPDOWN_MOTION_STYLES.rise,
+  pulse: {
+    transition: SMOOTH,
+    hidden: 'pointer-events-none opacity-0 scale-95',
+    shown: enterFrom('opacity-0 scale-95', 'opacity-100 scale-100'),
+  },
+  scale: DROPDOWN_MOTION_STYLES.scale,
+  lift: TOOLTIP_MOTION_STYLES.lift,
+  grow: TOOLTIP_MOTION_STYLES.grow,
 }

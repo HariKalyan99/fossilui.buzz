@@ -41,8 +41,8 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm text-neutral-600 leading-relaxed">
-              Free, production-ready UI templates for modern developers. Preview
-              live, browse the source, ship faster.
+              Free templates and micro-animated components for modern
+              developers. Preview live, install from npm, ship faster.
             </p>
             <div className="mt-5 flex items-center gap-1">
               <a
