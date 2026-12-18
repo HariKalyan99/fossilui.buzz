@@ -3,11 +3,17 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, Sparkles, X } from 'lucide-react'
 import { COMPONENT_NAV } from '../../data/componentNav'
+import { FAMILY_NPM_PACKAGES } from '../../data/docsAside'
 import { cn } from '../../lib/cn'
 
 function isFamilyActive(pathname, href) {
   if (href === '/components') return pathname === '/components'
   return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+function familyVersion(href) {
+  const slug = href.split('/').pop()
+  return FAMILY_NPM_PACKAGES[slug]?.[0]?.version
 }
 
 function FamilyNavList({ onNavigate, className }) {
@@ -38,6 +44,7 @@ function FamilyNavList({ onNavigate, className }) {
         {COMPONENT_NAV.map((item) => {
           const Icon = item.icon
           const active = isFamilyActive(location.pathname, item.href)
+          const version = familyVersion(item.href)
           return (
             <li key={item.href}>
               <NavLink
@@ -45,7 +52,7 @@ function FamilyNavList({ onNavigate, className }) {
                 onClick={onNavigate}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group flex min-h-9 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium',
+                  'group flex min-h-9 items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] font-medium',
                   'transition-colors',
                   active
                     ? 'bg-neutral-900 text-white'
@@ -60,12 +67,24 @@ function FamilyNavList({ onNavigate, className }) {
                   strokeWidth={2}
                 />
                 <span className="min-w-0 flex-1 truncate">{item.name}</span>
+                {version ? (
+                  <span
+                    className={cn(
+                      'shrink-0 text-[9px] font-medium tabular-nums tracking-wide',
+                      active ? 'text-white/40' : 'text-neutral-400',
+                    )}
+                  >
+                    v{version}
+                  </span>
+                ) : null}
                 {item.isNew ? (
                   <span
                     aria-hidden
                     className={cn(
-                      'rounded px-1 py-px text-[9px] font-semibold uppercase tracking-[0.08em]',
-                      active ? 'bg-white/15 text-white' : 'bg-indigo-50 text-indigo-600',
+                      'relative shrink-0 rounded-sm px-1 py-px text-[8px] font-bold uppercase tracking-[0.1em]',
+                      active
+                        ? 'bg-white/18 text-white'
+                        : 'bg-indigo-500/10 text-indigo-600 ring-1 ring-inset ring-indigo-500/15',
                     )}
                   >
                     New

@@ -369,10 +369,37 @@ function NpmIcon({ className }) {
 
 function SideRail({ slug }) {
   const packages = getFamilyPackages(slug)
+  const railRef = useRef(null)
+
+  // Trap wheel over the rail so it doesn't chain to the main column.
+  // Capture + non-passive: React's onWheel is passive and can't preventDefault.
+  useEffect(() => {
+    const el = railRef.current
+    if (!el) return undefined
+
+    const onWheel = (event) => {
+      const { scrollTop, scrollHeight, clientHeight } = el
+      if (scrollHeight <= clientHeight + 1) return
+
+      event.preventDefault()
+      event.stopPropagation()
+      el.scrollTop += event.deltaY
+    }
+
+    el.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    return () => el.removeEventListener('wheel', onWheel, { capture: true })
+  }, [])
 
   return (
-    <aside className="hidden xl:sticky xl:top-24 xl:block">
-      <div className="xl:max-h-[calc(100vh-7rem)] xl:space-y-4 xl:overflow-auto xl:overscroll-contain xl:pr-0.5">
+    <aside className="hidden min-w-0 self-start xl:sticky xl:top-24 xl:block">
+      <div
+        ref={railRef}
+        className={cn(
+          'max-h-[calc(100vh-7rem)] space-y-4',
+          'overflow-y-auto overscroll-y-contain pr-0.5',
+          '[-webkit-overflow-scrolling:touch]',
+        )}
+      >
         <nav
           aria-label="On this page"
           className="rounded-xl border border-neutral-200 bg-white p-3 sm:p-3.5"
@@ -505,90 +532,92 @@ export function ComponentDocPage({
         Components
       </Link>
 
-      <SectionHeader
-        className="mt-4 mb-6 sm:mt-5 sm:mb-8 md:mb-10"
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
-      />
+      <div className="mt-4 grid min-w-0 gap-8 sm:mt-5 xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-6 xl:items-start">
+        <div className="min-w-0 overflow-x-clip">
+          <SectionHeader
+            className="mb-6 sm:mb-8 md:mb-10"
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+          />
 
-      <MobileToc id={`${slug}-mobile-toc`} />
+          <MobileToc id={`${slug}-mobile-toc`} />
 
-      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-6 xl:items-start">
-        <main className="min-w-0 overflow-x-clip">
-            <section className="mb-12 sm:mb-16 md:mb-20">
-              <DocHeading id="variants" title="All variants" description={variants.description} />
-              <Tag
-                tone="accent"
-                className={cn(
-                  'mt-4 mb-8 block w-fit max-w-full rounded-lg! px-2.5 py-1.5 text-left leading-snug whitespace-normal sm:mb-10',
-                  'font-medium [text-wrap:pretty]',
-                )}
-              >
-                {variants.tag}
-                <span className="mt-0.5 block font-normal normal-case tracking-normal text-indigo-600/80 sm:mt-0 sm:inline">
-                  <span className="hidden sm:inline"> · </span>
-                  use Copy component on each card
-                </span>
-              </Tag>
+          <main className="min-w-0">
+          <section className="mb-12 sm:mb-16 md:mb-20">
+            <DocHeading id="variants" title="All variants" description={variants.description} />
+            <Tag
+              tone="accent"
+              className={cn(
+                'mt-4 mb-8 block w-fit max-w-full rounded-lg! px-2.5 py-1.5 text-left leading-snug whitespace-normal sm:mb-10',
+                'font-medium [text-wrap:pretty]',
+              )}
+            >
+              {variants.tag}
+              <span className="mt-0.5 block font-normal normal-case tracking-normal text-indigo-600/80 sm:mt-0 sm:inline">
+                <span className="hidden sm:inline"> · </span>
+                use Copy component on each card
+              </span>
+            </Tag>
 
-              <VariantGroups variants={variants} reduceMotion={reduceMotion} />
-            </section>
+            <VariantGroups variants={variants} reduceMotion={reduceMotion} />
+          </section>
 
-            <section className="mb-12 sm:mb-16 md:mb-20">
-              <DocHeading id="import" title="How to import" description={importGuide.description} />
-              <div className="mt-6 grid min-w-0 gap-4 md:grid-cols-2">
-                {importGuide.snippets.map((snippet) => (
-                  <ReadOnlySnippet key={snippet.label} label={snippet.label} code={snippet.code} />
-                ))}
-              </div>
-              <div className="mt-4 min-w-0">
-                <ReadOnlySnippet label="Import" code={importGuide.importCode} />
-              </div>
-            </section>
+          <section className="mb-12 sm:mb-16 md:mb-20">
+            <DocHeading id="import" title="How to import" description={importGuide.description} />
+            <div className="mt-6 grid min-w-0 gap-4 md:grid-cols-2">
+              {importGuide.snippets.map((snippet) => (
+                <ReadOnlySnippet key={snippet.label} label={snippet.label} code={snippet.code} />
+              ))}
+            </div>
+            <div className="mt-4 min-w-0">
+              <ReadOnlySnippet label="Import" code={importGuide.importCode} />
+            </div>
+          </section>
 
-            <section className="mb-12 sm:mb-16 md:mb-20">
-              <DocHeading id="when-to-use" title="When to use" description={whenToUse.description} />
-              <ul className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4">
-                {whenToUse.items.map((item) => (
-                  <li key={item.title} className="card min-w-0 p-4 sm:p-5">
-                    <h3 className="text-[15px] font-medium text-neutral-900">{item.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-neutral-600">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+          <section className="mb-12 sm:mb-16 md:mb-20">
+            <DocHeading id="when-to-use" title="When to use" description={whenToUse.description} />
+            <ul className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4">
+              {whenToUse.items.map((item) => (
+                <li key={item.title} className="card min-w-0 p-4 sm:p-5">
+                  <h3 className="text-[15px] font-medium text-neutral-900">{item.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-neutral-600">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-            <section className="mb-12 sm:mb-16 md:mb-20">
-              <DocHeading
-                id="examples"
-                title="Configurator"
-                description="Controls and code editor stay in sync: update either one and preview updates instantly."
-              />
-              <div className="mt-6">{configurator}</div>
-            </section>
+          <section className="mb-12 sm:mb-16 md:mb-20">
+            <DocHeading
+              id="examples"
+              title="Configurator"
+              description="Controls and code editor stay in sync: update either one and preview updates instantly."
+            />
+            <div className="mt-6">{configurator}</div>
+          </section>
 
-            <section className="mb-12 sm:mb-16 md:mb-20">
-              <DocHeading id="api" title="API" description={api.description} />
-              <PropsTable rows={api.props} />
-              <div className="mt-8">
-                <h3 className="text-[15px] font-medium text-neutral-900 sm:text-base">Motion compatibility</h3>
-                <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-neutral-600">
-                  {api.compatibilityDescription}
-                </p>
-                <MotionCompatibilityTable rows={api.compatibility} />
-              </div>
-            </section>
+          <section className="mb-12 sm:mb-16 md:mb-20">
+            <DocHeading id="api" title="API" description={api.description} />
+            <PropsTable rows={api.props} />
+            <div className="mt-8">
+              <h3 className="text-[15px] font-medium text-neutral-900 sm:text-base">Motion compatibility</h3>
+              <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-neutral-600">
+                {api.compatibilityDescription}
+              </p>
+              <MotionCompatibilityTable rows={api.compatibility} />
+            </div>
+          </section>
 
-            <section className="min-w-0 pb-4">
-              <DocHeading id="faq" title="FAQ" description={faq.description} />
-              <div className="card mt-6 px-4 sm:px-6">
-                {faq.items.map((item) => (
-                  <FAQItem key={item.q} q={item.q} a={item.a} />
-                ))}
-              </div>
-            </section>
+          <section className="min-w-0 pb-4">
+            <DocHeading id="faq" title="FAQ" description={faq.description} />
+            <div className="card mt-6 px-4 sm:px-6">
+              {faq.items.map((item) => (
+                <FAQItem key={item.q} q={item.q} a={item.a} />
+              ))}
+            </div>
+          </section>
           </main>
+        </div>
 
         <SideRail slug={slug} />
       </div>

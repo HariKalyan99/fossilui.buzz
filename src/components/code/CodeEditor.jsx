@@ -31,7 +31,7 @@ export function CodeEditor({
   return (
     <div
       className={cn(
-        'relative max-w-full overflow-hidden rounded-lg border border-neutral-200',
+        'relative w-full min-w-0 max-w-full overflow-hidden rounded-lg border border-neutral-200',
         className,
       )}
       style={{ backgroundColor: CODE_EDITOR_BG }}
@@ -86,10 +86,12 @@ export function CodeEditor({
             closeBrackets: true,
           }}
           className={cn(
-            'max-w-full text-[12px] sm:text-[13px]',
-            '[&_.cm-editor]:border-0 [&_.cm-editor]:outline-none',
+            'w-full min-w-0 max-w-full text-[12px] sm:text-[13px]',
+            '[&_.cm-editor]:w-full [&_.cm-editor]:min-w-0 [&_.cm-editor]:max-w-full',
+            '[&_.cm-editor]:border-0 [&_.cm-editor]:outline-none [&_.cm-editor]:overflow-hidden',
             '[&_.cm-gutters]:border-0',
-            '[&_.cm-scroller]:min-h-[inherit] [&_.cm-scroller]:overflow-x-auto',
+            '[&_.cm-scroller]:min-w-0 [&_.cm-scroller]:max-w-full [&_.cm-scroller]:min-h-[inherit]',
+            '[&_.cm-scroller]:overflow-x-auto',
             '[&_.cm-content]:min-w-0',
             showCopy && 'pr-2 pt-10 sm:pt-2',
           )}

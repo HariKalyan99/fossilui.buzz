@@ -11,6 +11,7 @@ import {
   Menu,
   Minus,
   MousePointerClick,
+  PanelsTopLeft,
   PanelTop,
   Rows3,
   TextCursorInput,
@@ -20,8 +21,11 @@ import {
 /**
  * Shared Components catalog — index grid, docs sidebar, and mobile drawer.
  * Order matches shipping / docs preference (Buttons first), not alphabetical.
+ * The last NEW_FAMILY_COUNT entries get a New ribbon.
  */
-export const COMPONENT_NAV = [
+const NEW_FAMILY_COUNT = 5
+
+const COMPONENT_NAV_BASE = [
   { name: 'Buttons', count: '11 variants', href: '/components/buttons', icon: MousePointerClick },
   { name: 'Cards', count: '8 variants', href: '/components/cards', icon: CreditCard },
   { name: 'Modals', count: '8 variants', href: '/components/modals', icon: AppWindow },
@@ -36,9 +40,15 @@ export const COMPONENT_NAV = [
   { name: 'Select', count: '8 variants', href: '/components/select', icon: ListFilter },
   { name: 'Tooltip', count: '8 variants', href: '/components/tooltip', icon: Info },
   { name: 'Toggles', count: '8 variants', href: '/components/toggles', icon: ToggleLeft },
-  { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity, isNew: true },
-  { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus, isNew: true },
+  { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity },
+  { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus },
+  { name: 'Overlays', count: '8 variants', href: '/components/overlays', icon: PanelsTopLeft },
 ]
+
+export const COMPONENT_NAV = COMPONENT_NAV_BASE.map((item, index, list) => ({
+  ...item,
+  isNew: index >= list.length - NEW_FAMILY_COUNT,
+}))
 
 export const COMPONENT_NAV_TOTAL_VARIANTS = COMPONENT_NAV.reduce(
   (sum, item) => sum + Number.parseInt(item.count, 10),

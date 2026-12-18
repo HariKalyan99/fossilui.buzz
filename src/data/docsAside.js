@@ -24,6 +24,10 @@ import { version as avatarVersion } from '../../packages/fossil-avatar/package.j
 import { version as breadcrumbVersion } from '../../packages/fossil-breadcrumb/package.json'
 import { version as paginationVersion } from '../../packages/fossil-pagination/package.json'
 import { version as emptyVersion } from '../../packages/fossil-empty/package.json'
+import { version as popoverVersion } from '../../packages/fossil-popover/package.json'
+import { version as contextMenuVersion } from '../../packages/fossil-context-menu/package.json'
+import { version as popconfirmVersion } from '../../packages/fossil-popconfirm/package.json'
+import { version as hoverCardVersion } from '../../packages/fossil-hover-card/package.json'
 
 const pkg = (name, version) => ({
   name,
@@ -69,10 +73,22 @@ export const FAMILY_NPM_PACKAGES = {
     pkg('@fossilui/empty', emptyVersion),
     REACT,
   ],
+  overlays: [
+    pkg('@fossilui/popover', popoverVersion),
+    pkg('@fossilui/context-menu', contextMenuVersion),
+    pkg('@fossilui/popconfirm', popconfirmVersion),
+    pkg('@fossilui/hover-card', hoverCardVersion),
+    REACT,
+  ],
 }
 
 /** Shared changelog strip shown under “On this page”. */
 export const RECENT_UPDATES = [
+  {
+    date: 'Dec 2026',
+    title: 'Overlays family',
+    body: 'Popover, context menu, popconfirm, and hover card — eight curated variants.',
+  },
   {
     date: 'Dec 2026',
     title: 'Quiet on npm',
