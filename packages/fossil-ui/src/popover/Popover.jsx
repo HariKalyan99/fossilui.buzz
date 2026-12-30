@@ -4,6 +4,7 @@ import { splitMotionProps, motionTimingStyle } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
 import { overlayMotionClasses } from '../lib/overlayMotion.js'
 import { useControllableOpen, useFloatingOverlay } from '../lib/useFloatingOverlay.js'
+import { useDialogFocus } from '../lib/useDialogFocus.js'
 
 export const POPOVER_MOTIONS = ['pop', 'glow']
 export const POPOVER_SIDES = ['top', 'bottom', 'left', 'right']
@@ -46,6 +47,7 @@ export function Popover(props) {
   const motionClasses = overlayMotionClasses(resolved, 'overlays')
   const timingStyle = motionTimingStyle(timing)
   const panelId = useId()
+  const titleId = useId()
 
   const { mounted, visible, coords, rootRef, triggerRef, panelRef, zIndex } = useFloatingOverlay({
     open: isOpen,
@@ -58,12 +60,22 @@ export function Popover(props) {
     delay: timing.delay,
   })
 
+  useDialogFocus({
+    active: visible,
+    panelRef,
+    returnRef: triggerRef,
+    initial: 'first',
+    trap: true,
+  })
+
   const panel = mounted ? (
     <div
       ref={panelRef}
       id={panelId}
       role="dialog"
       aria-modal="false"
+      aria-labelledby={title ? titleId : undefined}
+      tabIndex={-1}
       data-motion={resolved}
       style={{
         ...timingStyle,
@@ -81,7 +93,11 @@ export function Popover(props) {
       )}
       {...dom}
     >
-      {title ? <p className="text-[13px] font-semibold text-neutral-900">{title}</p> : null}
+      {title ? (
+        <p id={titleId} className="text-[13px] font-semibold text-neutral-900">
+          {title}
+        </p>
+      ) : null}
       <div className={cn(title && 'mt-1.5', 'text-[12.5px] leading-relaxed text-neutral-600')}>
         {children}
       </div>

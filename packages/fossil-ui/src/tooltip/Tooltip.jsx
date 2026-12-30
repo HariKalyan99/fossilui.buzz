@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { splitMotionProps, motionTimingStyle, presenceMs } from '../lib/animationTiming.js'
-import { computeFloatingPosition } from '../lib/floatingPosition.js'
+import { computeFloatingPosition, getOverflowClipRect } from '../lib/floatingPosition.js'
 import { cn } from '../lib/cn.js'
 import { overlayMotionClasses, OVERLAY_DURATION } from '../lib/overlayMotion.js'
 import { usePresence, useReducedMotion } from '../lib/motion.js'
@@ -66,15 +66,16 @@ export function Tooltip(props) {
     const tip = tipRef.current
     if (!trigger || !tip) return
     const triggerRect = trigger.getBoundingClientRect()
-    const tipRect = tip.getBoundingClientRect()
     const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
+    const clipRect = contained ? getOverflowClipRect(rootRef.current) : null
     setCoords(
-      computeFloatingPosition(triggerRect, { width: tipRect.width, height: tipRect.height }, {
+      computeFloatingPosition(triggerRect, { width: tip.offsetWidth, height: tip.offsetHeight }, {
         side,
         align: 'center',
         offset: 8,
         contained,
         containerRect,
+        clipRect,
       }),
     )
   }, [contained, side])

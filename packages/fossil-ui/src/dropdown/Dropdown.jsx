@@ -1,28 +1,14 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown } from 'lucide-react'
-import { splitMotionProps, motionTimingStyle, presenceMs } from '../lib/animationTiming.js'
-import { computeFloatingPosition } from '../lib/floatingPosition.js'
+import { splitMotionProps, motionTimingStyle } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
-import { overlayMotionClasses, OVERLAY_DURATION } from '../lib/overlayMotion.js'
-import { usePresence, useReducedMotion } from '../lib/motion.js'
-
-const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
+import { overlayMotionClasses } from '../lib/overlayMotion.js'
+import { useControllableOpen, useFloatingOverlay } from '../lib/useFloatingOverlay.js'
 
 export const DROPDOWN_MOTIONS = ['fade', 'scale', 'slideDown', 'slideUp', 'blur', 'pop', 'rise', 'wipe']
 export const DROPDOWN_ALIGNMENTS = ['start', 'center', 'end']
 export const DROPDOWN_SIDES = ['bottom', 'top']
-
-function useControllable(value, defaultValue, onChange) {
-  const [internal, setInternal] = useState(defaultValue)
-  const isControlled = value !== undefined
-  const current = isControlled ? value : internal
-  const setCurrent = (next) => {
-    if (!isControlled) setInternal(next)
-    onChange?.(next)
-  }
-  return [current, setCurrent]
-}
 
 /**
  * @param {object} props
@@ -57,67 +43,25 @@ export function Dropdown(props) {
   } = rest
 
   const resolved = DROPDOWN_MOTIONS.includes(motion) ? motion : 'fade'
-  const reduceMotion = useReducedMotion()
-  const exitMs = reduceMotion ? 0 : presenceMs(timing.duration, timing.delay, OVERLAY_DURATION)
-  const [isOpen, setIsOpen] = useControllable(open, defaultOpen, onOpenChange)
-  const { mounted, visible } = usePresence(isOpen, exitMs)
+  const [isOpen, setIsOpen] = useControllableOpen(open, defaultOpen, onOpenChange)
   const motionClasses = overlayMotionClasses(resolved, 'dropdown')
-  // Timing vars must live on the menu: portaled menus do not inherit from the trigger root.
   const timingStyle = motionTimingStyle(timing)
-
-  const rootRef = useRef(null)
-  const triggerRef = useRef(null)
-  const menuRef = useRef(null)
   const menuId = useId()
   const [activeIndex, setActiveIndex] = useState(-1)
-  const [coords, setCoords] = useState({ top: 0, left: 0, strategy: 'fixed' })
-
   const enabledItems = items.filter((item) => !item.disabled)
 
-  const measure = useCallback(() => {
-    const trigger = triggerRef.current
-    const menu = menuRef.current
-    if (!trigger || !menu) return
-    const triggerRect = trigger.getBoundingClientRect()
-    const menuRect = menu.getBoundingClientRect()
-    const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
-    setCoords(
-      computeFloatingPosition(triggerRect, { width: menuRect.width, height: menuRect.height }, {
-        side,
-        align,
-        contained,
-        containerRect,
-      }),
-    )
-  }, [align, contained, side])
-
-  useIsoLayout(() => {
-    if (!mounted) return
-    measure()
-  }, [mounted, measure, visible, items.length])
-
-  useEffect(() => {
-    if (!mounted || contained) return undefined
-    const onScroll = () => measure()
-    window.addEventListener('scroll', onScroll, true)
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll, true)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [mounted, contained, measure])
-
-  useEffect(() => {
-    if (!isOpen) return undefined
-    const onPointerDown = (event) => {
-      const root = rootRef.current
-      const menu = menuRef.current
-      if (root?.contains(event.target) || menu?.contains(event.target)) return
-      setIsOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [isOpen, setIsOpen])
+  const { mounted, visible, coords, rootRef, triggerRef, panelRef } = useFloatingOverlay({
+    open: isOpen,
+    onOpenChange: setIsOpen,
+    side,
+    align,
+    offset: 6,
+    contained,
+    duration: timing.duration,
+    delay: timing.delay,
+    closeOnEscape: false,
+    measureKey: items.length,
+  })
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -150,7 +94,7 @@ export function Dropdown(props) {
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, enabledItems, activeIndex, onSelect, setIsOpen])
+  }, [isOpen, enabledItems, activeIndex, onSelect, setIsOpen, triggerRef])
 
   const toggle = () => {
     setIsOpen(!isOpen)
@@ -159,7 +103,7 @@ export function Dropdown(props) {
 
   const menu = mounted ? (
     <div
-      ref={menuRef}
+      ref={panelRef}
       id={menuId}
       role="menu"
       aria-orientation="vertical"

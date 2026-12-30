@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn.js'
 import { splitMotionProps } from '../lib/animationTiming.js'
+import { useControllable } from '../lib/useControllable.js'
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -45,22 +46,6 @@ function indicatorBox(motion, rect) {
     }
   }
   return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
-}
-
-/**
- * @param {unknown} value
- * @param {unknown} defaultValue
- * @param {(next: string) => void} [onChange]
- */
-function useControllable(value, defaultValue, onChange) {
-  const [internal, setInternal] = useState(defaultValue)
-  const isControlled = value !== undefined
-  const current = isControlled ? value : internal
-  const setCurrent = (next) => {
-    if (!isControlled) setInternal(next)
-    onChange?.(next)
-  }
-  return [current, setCurrent]
 }
 
 /**

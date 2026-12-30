@@ -1,23 +1,13 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import { cn } from '../lib/cn.js'
 import { splitMotionProps } from '../lib/animationTiming.js'
+import { useControllable } from '../lib/useControllable.js'
 import { TOGGLE_COLORS, toggleAccent, toggleColorTokens } from '../toggles/colors.js'
 
 export const RADIO_MOTIONS = ['scale', 'pulse', 'glow']
 
 const TIMING =
   'delay-[var(--fossil-delay,0ms)] duration-[var(--fossil-duration,260ms)] ease-[var(--fossil-ease,var(--fossil-ease-out))] motion-reduce:transition-none'
-
-function useControllable(value, defaultValue, onChange) {
-  const [internal, setInternal] = useState(defaultValue)
-  const isControlled = value !== undefined
-  const current = isControlled ? value : internal
-  const setCurrent = (next) => {
-    if (!isControlled) setInternal(next)
-    onChange?.(next)
-  }
-  return [current, setCurrent]
-}
 
 /**
  * @param {object} props

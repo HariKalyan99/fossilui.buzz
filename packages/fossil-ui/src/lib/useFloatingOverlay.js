@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { computeFloatingPosition } from './floatingPosition.js'
+import { computeFloatingPosition, getOverflowClipRect } from './floatingPosition.js'
 import { usePresence, useReducedMotion } from './motion.js'
 import { presenceMs } from './animationTiming.js'
 import { OVERLAY_DURATION } from './overlayMotion.js'
+import { useControllableOpen } from './useControllable.js'
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -20,6 +21,8 @@ const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
  * @param {number} [options.delay]
  * @param {boolean} [options.closeOnOutside=true]
  * @param {boolean} [options.closeOnEscape=true]
+ * @param {unknown} [options.measureKey] Re-run measure when this value changes.
+ * @param {(triggerRect: DOMRect, panelRect: DOMRect) => void} [options.onMeasure]
  */
 export function useFloatingOverlay({
   open,
@@ -32,6 +35,8 @@ export function useFloatingOverlay({
   delay,
   closeOnOutside = true,
   closeOnEscape = true,
+  measureKey,
+  onMeasure,
 }) {
   const reduceMotion = useReducedMotion()
   const exitMs = reduceMotion ? 0 : presenceMs(duration, delay, OVERLAY_DURATION)
@@ -55,20 +60,23 @@ export function useFloatingOverlay({
     if (!trigger || !panel) return
     const triggerRect = trigger.getBoundingClientRect()
     const panelRect = panel.getBoundingClientRect()
+    onMeasure?.(triggerRect, panelRect)
     const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
+    const clipRect = contained ? getOverflowClipRect(rootRef.current) : null
+    // offsetWidth/Height ignore enter-scale transforms; getBoundingClientRect does not.
     setCoords(
       computeFloatingPosition(
         triggerRect,
-        { width: panelRect.width, height: panelRect.height },
-        { side, align, offset, contained, containerRect },
+        { width: panel.offsetWidth, height: panel.offsetHeight },
+        { side, align, offset, contained, containerRect, clipRect },
       ),
     )
-  }, [align, contained, offset, side])
+  }, [align, contained, offset, onMeasure, side])
 
   useIsoLayout(() => {
     if (!mounted) return
     measure()
-  }, [mounted, measure, visible])
+  }, [mounted, measure, visible, measureKey])
 
   useEffect(() => {
     if (!mounted || contained) return undefined
@@ -118,13 +126,4 @@ export function useFloatingOverlay({
   }
 }
 
-export function useControllableOpen(open, defaultOpen, onOpenChange) {
-  const [internal, setInternal] = useState(defaultOpen)
-  const isControlled = open !== undefined
-  const current = isControlled ? open : internal
-  const setCurrent = (next) => {
-    if (!isControlled) setInternal(next)
-    onOpenChange?.(next)
-  }
-  return [current, setCurrent]
-}
+export { useControllableOpen }

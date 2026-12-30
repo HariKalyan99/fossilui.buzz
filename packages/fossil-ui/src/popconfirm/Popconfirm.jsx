@@ -4,6 +4,7 @@ import { splitMotionProps, motionTimingStyle } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
 import { overlayMotionClasses } from '../lib/overlayMotion.js'
 import { useControllableOpen, useFloatingOverlay } from '../lib/useFloatingOverlay.js'
+import { useDialogFocus } from '../lib/useDialogFocus.js'
 
 export const POPCONFIRM_MOTIONS = ['pulse', 'scale']
 export const POPCONFIRM_SIDES = ['top', 'bottom', 'left', 'right']
@@ -51,6 +52,8 @@ export function Popconfirm(props) {
   const motionClasses = overlayMotionClasses(resolved, 'overlays')
   const timingStyle = motionTimingStyle(timing)
   const panelId = useId()
+  const titleId = useId()
+  const descId = useId()
 
   const { mounted, visible, coords, rootRef, triggerRef, panelRef, zIndex } = useFloatingOverlay({
     open: isOpen,
@@ -63,6 +66,14 @@ export function Popconfirm(props) {
     delay: timing.delay,
   })
 
+  useDialogFocus({
+    active: visible,
+    panelRef,
+    returnRef: triggerRef,
+    initial: 'first',
+    trap: true,
+  })
+
   const close = () => setIsOpen(false)
 
   const panel = mounted ? (
@@ -71,6 +82,9 @@ export function Popconfirm(props) {
       id={panelId}
       role="alertdialog"
       aria-modal="false"
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
+      tabIndex={-1}
       data-motion={resolved}
       style={{
         ...timingStyle,
@@ -88,9 +102,13 @@ export function Popconfirm(props) {
       )}
       {...dom}
     >
-      <p className="text-[13px] font-semibold text-neutral-900">{title}</p>
+      <p id={titleId} className="text-[13px] font-semibold text-neutral-900">
+        {title}
+      </p>
       {description ? (
-        <p className="mt-1 text-[12px] leading-relaxed text-neutral-500">{description}</p>
+        <p id={descId} className="mt-1 text-[12px] leading-relaxed text-neutral-500">
+          {description}
+        </p>
       ) : null}
       <div className="mt-3 flex items-center justify-end gap-2">
         <button
