@@ -1,27 +1,14 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronDown } from 'lucide-react'
-import { splitMotionProps, motionTimingStyle, presenceMs } from '../lib/animationTiming.js'
-import { computeFloatingPosition } from '../lib/floatingPosition.js'
+import { splitMotionProps, motionTimingStyle } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
-import { overlayMotionClasses, OVERLAY_DURATION } from '../lib/overlayMotion.js'
-import { usePresence, useReducedMotion } from '../lib/motion.js'
-
-const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
+import { overlayMotionClasses } from '../lib/overlayMotion.js'
+import { useControllable } from '../lib/useControllable.js'
+import { useControllableOpen, useFloatingOverlay } from '../lib/useFloatingOverlay.js'
 
 export const SELECT_MOTIONS = ['fade', 'scale', 'slideDown', 'slideUp', 'blur', 'pop', 'rise', 'wipe']
 export const SELECT_ALIGNMENTS = ['start', 'center', 'end']
-
-function useControllable(value, defaultValue, onChange) {
-  const [internal, setInternal] = useState(defaultValue)
-  const isControlled = value !== undefined
-  const current = isControlled ? value : internal
-  const setCurrent = (next) => {
-    if (!isControlled) setInternal(next)
-    onChange?.(next)
-  }
-  return [current, setCurrent]
-}
 
 /**
  * Animated select / listbox. Same eight panel motions as Dropdown.
@@ -63,76 +50,38 @@ export function Select(props) {
   } = rest
 
   const resolved = SELECT_MOTIONS.includes(motion) ? motion : 'fade'
-  const reduceMotion = useReducedMotion()
-  const exitMs = reduceMotion ? 0 : presenceMs(timing.duration, timing.delay, OVERLAY_DURATION)
-  const [isOpen, setIsOpen] = useControllable(open, defaultOpen, onOpenChange)
+  const [isOpen, setIsOpen] = useControllableOpen(open, defaultOpen, onOpenChange)
   const [selected, setSelected] = useControllable(value, defaultValue, (next) => {
     const item = items.find((entry) => entry.value === next)
     onValueChange?.(next, item)
   })
-  const { mounted, visible } = usePresence(isOpen, exitMs)
   const motionClasses = overlayMotionClasses(resolved, 'dropdown')
   const timingStyle = motionTimingStyle(timing)
-
-  const rootRef = useRef(null)
-  const triggerRef = useRef(null)
-  const listRef = useRef(null)
   const listId = useId()
   const [activeIndex, setActiveIndex] = useState(-1)
-  const [coords, setCoords] = useState({ top: 0, left: 0, strategy: 'fixed' })
   const [triggerWidth, setTriggerWidth] = useState(0)
 
   const enabledItems = useMemo(() => items.filter((item) => !item.disabled), [items])
   const selectedItem = items.find((item) => item.value === selected)
   const triggerLabel = selectedItem?.label ?? placeholder
 
-  const measure = useCallback(() => {
-    const trigger = triggerRef.current
-    const list = listRef.current
-    if (!trigger || !list) return
-    const triggerRect = trigger.getBoundingClientRect()
+  const onMeasure = useCallback((triggerRect) => {
     setTriggerWidth(triggerRect.width)
-    const listRect = list.getBoundingClientRect()
-    const width = Math.max(listRect.width, triggerRect.width)
-    const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
-    // Prefer below the trigger; floatingPosition flips above when there is no room.
-    setCoords(
-      computeFloatingPosition(triggerRect, { width, height: listRect.height }, {
-        side: 'bottom',
-        align,
-        contained,
-        containerRect,
-      }),
-    )
-  }, [align, contained])
+  }, [])
 
-  useIsoLayout(() => {
-    if (!mounted) return
-    measure()
-  }, [mounted, measure, visible, items.length, selected])
-
-  useEffect(() => {
-    if (!mounted || contained) return undefined
-    const onScroll = () => measure()
-    window.addEventListener('scroll', onScroll, true)
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll, true)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [mounted, contained, measure])
-
-  useEffect(() => {
-    if (!isOpen) return undefined
-    const onPointerDown = (event) => {
-      const root = rootRef.current
-      const list = listRef.current
-      if (root?.contains(event.target) || list?.contains(event.target)) return
-      setIsOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [isOpen, setIsOpen])
+  const { mounted, visible, coords, rootRef, triggerRef, panelRef } = useFloatingOverlay({
+    open: isOpen,
+    onOpenChange: setIsOpen,
+    side: 'bottom',
+    align,
+    offset: 6,
+    contained,
+    duration: timing.duration,
+    delay: timing.delay,
+    closeOnEscape: false,
+    measureKey: `${items.length}:${selected}:${triggerWidth}`,
+    onMeasure,
+  })
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -166,7 +115,7 @@ export function Select(props) {
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, enabledItems, activeIndex, setIsOpen, setSelected])
+  }, [isOpen, enabledItems, activeIndex, setIsOpen, setSelected, triggerRef])
 
   const openList = () => {
     if (disabled) return
@@ -193,7 +142,7 @@ export function Select(props) {
 
   const listbox = mounted ? (
     <div
-      ref={listRef}
+      ref={panelRef}
       id={listId}
       role="listbox"
       aria-orientation="vertical"

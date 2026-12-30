@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { splitMotionProps, motionTimingStyle, presenceMs } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
+import { getFocusable } from '../lib/focus.js'
 import { overlayMotionClasses, OVERLAY_DURATION } from '../lib/overlayMotion.js'
 import { usePresence, useReducedMotion } from '../lib/motion.js'
 
@@ -37,6 +38,7 @@ export function ContextMenu(props) {
   const motionClasses = overlayMotionClasses(resolved, 'overlays')
   const timingStyle = motionTimingStyle(timing)
   const menuId = useId()
+  const menuRef = useRef(null)
 
   const [coords, setCoords] = useState({ top: 0, left: 0 })
   const [activeIndex, setActiveIndex] = useState(-1)
@@ -68,6 +70,12 @@ export function ContextMenu(props) {
       } else if (event.key === 'ArrowUp') {
         event.preventDefault()
         setActiveIndex((i) => (i - 1 + enabledItems.length) % enabledItems.length)
+      } else if (event.key === 'Home') {
+        event.preventDefault()
+        setActiveIndex(0)
+      } else if (event.key === 'End') {
+        event.preventDefault()
+        setActiveIndex(enabledItems.length - 1)
       } else if (event.key === 'Enter' && activeIndex >= 0) {
         event.preventDefault()
         const item = enabledItems[activeIndex]
@@ -83,10 +91,21 @@ export function ContextMenu(props) {
     }
   }, [open, menuId, enabledItems, activeIndex, onSelect])
 
+  useEffect(() => {
+    if (!visible) return undefined
+    const id = window.requestAnimationFrame(() => {
+      const nodes = getFocusable(menuRef.current)
+      ;(nodes[0] ?? menuRef.current)?.focus?.()
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [visible])
+
   const menu = mounted ? (
     <div
+      ref={menuRef}
       id={menuId}
       role="menu"
+      tabIndex={-1}
       aria-orientation="vertical"
       data-motion={resolved}
       style={{

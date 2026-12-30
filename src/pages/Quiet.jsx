@@ -38,7 +38,7 @@ export default function QuietPage() {
       slug="quiet"
       eyebrow="Quiet"
       title="Divider, tag, avatar, and more"
-      description="Eight curated quiet variants — glow and sweep rules; pulse and glow tags; ring avatar; dot breadcrumb; pill pagination; pulse empty. Install from @fossilui/react or the standalone packages."
+      description="Eight curated quiet variants across six atoms — glow and sweep rules; pulse and glow tags; ring avatar; dot breadcrumb; pill pagination; pulse empty. Each control keeps its own motion list. Install from @fossilui/react or the standalone packages."
       variants={{
         description: 'Rules separate sections. Tags filter. Avatars show presence. Trails and pages navigate. Empty fills the gap.',
         tag: 'Live from @fossilui/react and the standalone quiet packages',
