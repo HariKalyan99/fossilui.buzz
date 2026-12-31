@@ -68,7 +68,7 @@ export default function OverlaysPage() {
         layout: 'compact',
         tileClassName: 'gap-3! p-3! sm:min-h-0 sm:gap-4! sm:p-4! md:p-4!',
         stageClassName:
-          'min-h-[8.5rem] items-center justify-center overflow-visible! px-3 py-4 sm:min-h-[9rem] sm:px-4 sm:py-5',
+          'min-h-[20.5rem] items-center justify-center overflow-visible! px-3 py-8 sm:min-h-[21.5rem] sm:px-4 sm:py-9',
         renderPreview: (item) => {
           const Comp = OVERLAYS_COMPONENTS[item.component]
           if (item.kind === 'popover') {

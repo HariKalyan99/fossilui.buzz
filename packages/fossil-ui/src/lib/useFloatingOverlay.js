@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { computeFloatingPosition, getOverflowClipRect } from './floatingPosition.js'
+import { computeFloatingPosition, fitContainedPanel, getOverflowClipRect } from './floatingPosition.js'
 import { usePresence, useReducedMotion } from './motion.js'
 import { presenceMs } from './animationTiming.js'
 import { OVERLAY_DURATION } from './overlayMotion.js'
@@ -63,6 +63,7 @@ export function useFloatingOverlay({
     onMeasure?.(triggerRect, panelRect)
     const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
     const clipRect = contained ? getOverflowClipRect(rootRef.current) : null
+    if (contained) fitContainedPanel(panel, clipRect)
     // offsetWidth/Height ignore enter-scale transforms; getBoundingClientRect does not.
     setCoords(
       computeFloatingPosition(

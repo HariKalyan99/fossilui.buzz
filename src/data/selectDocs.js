@@ -142,6 +142,12 @@ export const SELECT_PROPS = [
     default: 'false',
   },
   {
+    property: 'side',
+    description: 'Which side of the trigger the list opens toward. Flips when space is tight.',
+    type: "'bottom' | 'top'",
+    default: "'bottom'",
+  },
+  {
     property: 'contained',
     description: 'Position the list inside the root instead of the document body. Docs previews use this.',
     type: 'boolean',

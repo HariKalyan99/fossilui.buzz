@@ -209,7 +209,8 @@ const SCHEMA = {
     )
   },
   previewPlacement: 'below',
-  previewClassName: 'min-h-[11rem]! items-center! justify-center! overflow-visible! p-4 sm:min-h-[12rem]!',
+  previewClassName: 'min-h-[22rem] items-center justify-center overflow-visible p-6 sm:min-h-[24rem]',
+  previewStyle: { minHeight: '22rem' },
   description:
     'Pick a curated overlay variant. Trigger/title apply to popover and popconfirm. Side applies to hover cards. Duration, easing, and delay time the panel entrance.',
 }

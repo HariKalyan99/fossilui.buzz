@@ -14,6 +14,7 @@ import {
   PanelsTopLeft,
   PanelTop,
   Rows3,
+  Sparkles,
   TextCursorInput,
   ToggleLeft,
 } from 'lucide-react'
@@ -43,6 +44,7 @@ const COMPONENT_NAV_BASE = [
   { name: 'Status', count: '8 variants', href: '/components/status', icon: Activity },
   { name: 'Quiet', count: '8 variants', href: '/components/quiet', icon: Minus },
   { name: 'Overlays', count: '8 variants', href: '/components/overlays', icon: PanelsTopLeft },
+  { name: 'Motion', count: '20 variants', href: '/components/motion', icon: Sparkles },
 ]
 
 export const COMPONENT_NAV = COMPONENT_NAV_BASE.map((item, index, list) => ({

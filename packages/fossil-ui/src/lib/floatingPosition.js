@@ -1,6 +1,7 @@
 /**
  * Walk ancestors and return the intersection of overflow clipping boxes.
  * Contained overlays sit inside those boxes, so panels must stay within them.
+ * Docs preview stages marked `data-contained-stage` also count, even when overflow is visible.
  *
  * @param {Element | null | undefined} element
  * @returns {{ left: number, top: number, right: number, bottom: number } | null}
@@ -17,8 +18,9 @@ export function getOverflowClipRect(element) {
 
   while (node && node !== document.documentElement) {
     const style = window.getComputedStyle(node)
-    const clipX = /^(hidden|clip|scroll|auto)$/.test(style.overflowX)
-    const clipY = /^(hidden|clip|scroll|auto)$/.test(style.overflowY)
+    const stage = node.hasAttribute?.('data-contained-stage')
+    const clipX = stage || /^(hidden|clip|scroll|auto)$/.test(style.overflowX)
+    const clipY = stage || /^(hidden|clip|scroll|auto)$/.test(style.overflowY)
     if (clipX || clipY) {
       const rect = node.getBoundingClientRect()
       found = true
@@ -41,6 +43,22 @@ export function getOverflowClipRect(element) {
     right: Number.isFinite(right) ? right : window.innerWidth,
     bottom: Number.isFinite(bottom) ? bottom : window.innerHeight,
   }
+}
+
+/**
+ * Shrink a contained panel so it can sit inside the clip/stage box.
+ *
+ * @param {HTMLElement | null | undefined} panel
+ * @param {{ left: number, right: number } | null | undefined} clipRect
+ */
+export function fitContainedPanel(panel, clipRect) {
+  if (!panel) return
+  if (!clipRect) {
+    panel.style.maxWidth = ''
+    return
+  }
+  const max = Math.max(120, clipRect.right - clipRect.left - 16)
+  panel.style.maxWidth = `${max}px`
 }
 
 function intersectBounds(a, b) {
@@ -94,8 +112,10 @@ export function computeFloatingPosition(trigger, menu, options = {}) {
 
   const flipTopBottom = () => {
     if (side !== 'top' && side !== 'bottom') return
-    const spaceAbove = trigger.top - pad
-    const spaceBelow = viewH - trigger.bottom - pad
+    const boundTop = clipRect && Number.isFinite(clipRect.top) ? clipRect.top : 0
+    const boundBottom = clipRect && Number.isFinite(clipRect.bottom) ? clipRect.bottom : viewH
+    const spaceAbove = trigger.top - boundTop - pad
+    const spaceBelow = boundBottom - trigger.bottom - pad
     const preferTop = side === 'top'
     const fitsPreferred = preferTop ? spaceAbove >= menu.height + offset : spaceBelow >= menu.height + offset
     const fitsFlip = preferTop ? spaceBelow >= menu.height + offset : spaceAbove >= menu.height + offset
@@ -116,7 +136,11 @@ export function computeFloatingPosition(trigger, menu, options = {}) {
       right: viewW - pad,
       bottom: viewH - pad,
     }
-    const bounds = clipRect ? intersectBounds(viewBounds, clipRect) : viewBounds
+    const bounds = contained && clipRect
+      ? clipRect
+      : clipRect
+        ? intersectBounds(viewBounds, clipRect)
+        : viewBounds
     const maxLeft = Math.max(bounds.left, bounds.right - menu.width)
     const maxTop = Math.max(bounds.top, bounds.bottom - menu.height)
     left = Math.min(Math.max(bounds.left, left), maxLeft)
@@ -124,7 +148,7 @@ export function computeFloatingPosition(trigger, menu, options = {}) {
   }
 
   // Contained panels are positioned against a trigger-sized root, so clamp to the
-  // viewport (and any overflow clip ancestor) first, then convert into local coords.
+  // stage/clip box first, then convert into local coords.
   if (contained && containerRect) {
     flipTopBottom()
     clampToBounds()
@@ -137,6 +161,52 @@ export function computeFloatingPosition(trigger, menu, options = {}) {
 
   flipTopBottom()
   clampToBounds()
+
+  return { top, left, strategy: 'fixed' }
+}
+
+/**
+ * Place a pointer-anchored menu (context menu) so it stays in the viewport.
+ * Prefers opening down-right from the pointer, then flips and clamps.
+ *
+ * @param {{ x: number, y: number }} pointer Viewport coordinates.
+ * @param {{ width: number, height: number }} menu
+ * @param {{ contained?: boolean, containerRect?: DOMRect | { left: number, top: number } | null, clipRect?: { left: number, top: number, right: number, bottom: number } | null }} [options]
+ */
+export function computePointerPosition(pointer, menu, options = {}) {
+  const { contained = false, containerRect = null, clipRect = null } = options
+  const pad = 8
+  const viewW = typeof window !== 'undefined' ? window.innerWidth : 1024
+  const viewH = typeof window !== 'undefined' ? window.innerHeight : 768
+
+  const viewBounds = {
+    left: pad,
+    top: pad,
+    right: viewW - pad,
+    bottom: viewH - pad,
+  }
+  const bounds = contained && clipRect
+    ? clipRect
+    : clipRect
+      ? intersectBounds(viewBounds, clipRect)
+      : viewBounds
+
+  let left = pointer.x
+  let top = pointer.y
+  if (left + menu.width > bounds.right) left = pointer.x - menu.width
+  if (top + menu.height > bounds.bottom) top = pointer.y - menu.height
+  const maxLeft = Math.max(bounds.left, bounds.right - menu.width)
+  const maxTop = Math.max(bounds.top, bounds.bottom - menu.height)
+  left = Math.min(Math.max(bounds.left, left), maxLeft)
+  top = Math.min(Math.max(bounds.top, top), maxTop)
+
+  if (contained && containerRect) {
+    return {
+      top: top - containerRect.top,
+      left: left - containerRect.left,
+      strategy: 'absolute',
+    }
+  }
 
   return { top, left, strategy: 'fixed' }
 }

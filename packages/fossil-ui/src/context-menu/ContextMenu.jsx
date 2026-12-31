@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { splitMotionProps, motionTimingStyle, presenceMs } from '../lib/animationTiming.js'
 import { cn } from '../lib/cn.js'
 import { getFocusable } from '../lib/focus.js'
+import { computePointerPosition, fitContainedPanel, getOverflowClipRect } from '../lib/floatingPosition.js'
 import { overlayMotionClasses, OVERLAY_DURATION } from '../lib/overlayMotion.js'
 import { usePresence, useReducedMotion } from '../lib/motion.js'
 
@@ -38,17 +39,36 @@ export function ContextMenu(props) {
   const motionClasses = overlayMotionClasses(resolved, 'overlays')
   const timingStyle = motionTimingStyle(timing)
   const menuId = useId()
+  const rootRef = useRef(null)
   const menuRef = useRef(null)
+  const pointerRef = useRef({ x: 0, y: 0 })
 
-  const [coords, setCoords] = useState({ top: 0, left: 0 })
+  const [coords, setCoords] = useState({ top: 0, left: 0, strategy: 'fixed' })
   const [activeIndex, setActiveIndex] = useState(-1)
   const enabledItems = items.filter((item) => !item.disabled)
 
+  const placeMenu = useCallback(() => {
+    const menu = menuRef.current
+    if (!menu) return
+    const containerRect = contained ? rootRef.current?.getBoundingClientRect() ?? null : null
+    const clipRect = contained ? getOverflowClipRect(rootRef.current) : null
+    if (contained) fitContainedPanel(menu, clipRect)
+    const next = computePointerPosition(
+      pointerRef.current,
+      { width: menu.offsetWidth, height: menu.offsetHeight },
+      { contained, containerRect, clipRect },
+    )
+    setCoords((prev) =>
+      prev.top === next.top && prev.left === next.left && prev.strategy === next.strategy ? prev : next,
+    )
+  }, [contained])
+
   const openAt = useCallback((clientX, clientY) => {
-    setCoords({ top: clientY, left: clientX })
+    pointerRef.current = { x: clientX, y: clientY }
+    setCoords({ top: clientY, left: clientX, strategy: contained ? 'absolute' : 'fixed' })
     setActiveIndex(-1)
     setOpen(true)
-  }, [])
+  }, [contained])
 
   useEffect(() => {
     if (!open) return undefined
@@ -91,6 +111,22 @@ export function ContextMenu(props) {
     }
   }, [open, menuId, enabledItems, activeIndex, onSelect])
 
+  useLayoutEffect(() => {
+    if (!mounted) return
+    placeMenu()
+  }, [mounted, visible, placeMenu, items])
+
+  useEffect(() => {
+    if (!mounted) return undefined
+    const onReposition = () => placeMenu()
+    window.addEventListener('resize', onReposition)
+    window.addEventListener('scroll', onReposition, true)
+    return () => {
+      window.removeEventListener('resize', onReposition)
+      window.removeEventListener('scroll', onReposition, true)
+    }
+  }, [mounted, placeMenu])
+
   useEffect(() => {
     if (!visible) return undefined
     const id = window.requestAnimationFrame(() => {
@@ -110,7 +146,7 @@ export function ContextMenu(props) {
       data-motion={resolved}
       style={{
         ...timingStyle,
-        position: contained ? 'absolute' : 'fixed',
+        position: coords.strategy,
         top: coords.top,
         left: coords.left,
         zIndex: contained ? 30 : 9999,
@@ -161,15 +197,11 @@ export function ContextMenu(props) {
 
   return (
     <div
+      ref={rootRef}
       className={cn('relative inline-flex', contained && 'min-w-0')}
       onContextMenu={(event) => {
         event.preventDefault()
-        if (contained) {
-          const root = event.currentTarget.getBoundingClientRect()
-          openAt(event.clientX - root.left, event.clientY - root.top)
-        } else {
-          openAt(event.clientX, event.clientY)
-        }
+        openAt(event.clientX, event.clientY)
       }}
     >
       <div
