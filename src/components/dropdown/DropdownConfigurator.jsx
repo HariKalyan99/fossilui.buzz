@@ -9,6 +9,7 @@ import {
   SlideUpDropdown,
   WipeDropdown,
 } from '@fossilui/react'
+import { cn } from '../../lib/cn'
 import { ComponentConfigurator } from '../docs/ComponentConfigurator'
 import { numberAttr, optionAttr, stringAttr } from '../docs/snippetAttrs'
 import { DROPDOWN_ITEMS, dropdownSnippet } from '../../data/dropdownDocs'
@@ -83,12 +84,16 @@ const SCHEMA = {
       {...props}
       items={props.items ?? DROPDOWN_ITEMS}
       contained
-      className="relative flex min-h-[12.5rem] w-full max-w-sm flex-col items-center pt-1"
+      className={cn(
+        'relative flex min-h-[18rem] w-full max-w-sm flex-col items-center pt-2',
+        props.side === 'top' ? 'justify-end pb-2' : 'justify-start',
+      )}
     />
   ),
   previewPlacement: 'below',
   previewClassName:
-    'min-h-[14rem]! overflow-visible! items-center! justify-center! p-3 sm:min-h-[15rem]! sm:p-4',
+    'min-h-[20rem] overflow-visible items-center justify-start p-3 sm:min-h-[21rem] sm:p-4',
+  previewStyle: { minHeight: '20rem' },
   description:
     'Motion picks how the menu appears. Align and side position it against the trigger. Duration, easing, and delay time the entrance. Arrow keys move the highlight while open.',
 }

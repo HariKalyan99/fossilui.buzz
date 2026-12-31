@@ -1,8 +1,10 @@
 # @fossilui/react
 
-Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, empty states, popovers, context menus, popconfirms, and hover cards. Motions are CSS and the Web Animations API — no animation library to install.
+Animated React components from [Fossil UI](https://fossilui.buzz): buttons, cards, modals, inputs, navbars, hero sections, alerts, toasts, tabs, accordions, dropdown menus, selects, tooltips, switches, checkboxes, radios, badges, progress, skeletons, dividers, tags, avatars, breadcrumbs, pagination, empty states, popovers, context menus, popconfirms, hover cards, segmented controls, steps, timelines, statistics, carousels, and marquees. Motions are CSS and the Web Animations API — no animation library to install.
 
 Live docs and configurators: https://fossilui.buzz/components
+
+**0.11.0** adds **motion** — segmented, steps, timeline, statistic, carousel, and marquee as one family of twenty variants, with standalone `@fossilui/segmented`, `@fossilui/steps`, `@fossilui/timeline`, `@fossilui/statistic`, `@fossilui/carousel`, and `@fossilui/marquee`.
 
 **0.10.0** adds **overlays** — popover, context menu, popconfirm, and hover card as one curated family of eight variants, with standalone `@fossilui/popover`, `@fossilui/context-menu`, `@fossilui/popconfirm`, and `@fossilui/hover-card`.
 
@@ -130,8 +132,14 @@ Import everything from `@fossilui/react`, or one family from its path. Every fam
 | Context menu | `@fossilui/react/context-menu` | `@fossilui/context-menu` | [/components/overlays](https://fossilui.buzz/components/overlays) |
 | Popconfirm | `@fossilui/react/popconfirm` | `@fossilui/popconfirm` | [/components/overlays](https://fossilui.buzz/components/overlays) |
 | Hover card | `@fossilui/react/hover-card` | `@fossilui/hover-card` | [/components/overlays](https://fossilui.buzz/components/overlays) |
+| Segmented | `@fossilui/react/segmented` | `@fossilui/segmented` | [/components/motion](https://fossilui.buzz/components/motion) |
+| Steps | `@fossilui/react/steps` | `@fossilui/steps` | [/components/motion](https://fossilui.buzz/components/motion) |
+| Timeline | `@fossilui/react/timeline` | `@fossilui/timeline` | [/components/motion](https://fossilui.buzz/components/motion) |
+| Statistic | `@fossilui/react/statistic` | `@fossilui/statistic` | [/components/motion](https://fossilui.buzz/components/motion) |
+| Carousel | `@fossilui/react/carousel` | `@fossilui/carousel` | [/components/motion](https://fossilui.buzz/components/motion) |
+| Marquee | `@fossilui/react/marquee` | `@fossilui/marquee` | [/components/motion](https://fossilui.buzz/components/motion) |
 
-Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`, `Badge`, `Progress`, `Skeleton`, `Divider`, `Tag`, `Avatar`, `Breadcrumb`, `Pagination`, `Empty`, `Popover`, `ContextMenu`, `Popconfirm`, `HoverCard`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`. Status, quiet, and overlays are curated like toggles: eight docs variants across the atomic packages in each family. Quiet atoms keep short motion lists (for example Empty is `pulse` only); the eight names are the docs set, not eight motions on every control.
+Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`, `Alert`, `Tabs`, `Accordion`, `Dropdown`, `Select`, `Tooltip`, `Switch`, `Checkbox`, `Radio`, `Badge`, `Progress`, `Skeleton`, `Divider`, `Tag`, `Avatar`, `Breadcrumb`, `Pagination`, `Empty`, `Popover`, `ContextMenu`, `Popconfirm`, `HoverCard`, `Segmented`, `Steps`, `Timeline`, `Statistic`, `Carousel`, `Marquee`) plus a named component for every motion. Pass `motion` on the wrapper, or import the named component. Toasts are the exception: mount `ToastProvider` and call `toast()`. Status, quiet, and overlays are curated like toggles: eight docs variants across the atomic packages in each family. Motion docs show every atom motion. Quiet atoms keep short motion lists (for example Empty is `pulse` only); the eight names are the docs set, not eight motions on every control.
 
 | Family | `motion` values | Default |
 | --- | --- | --- |
@@ -164,6 +172,12 @@ Each family has a wrapper (`Button`, `Card`, `Modal`, `Input`, `Navbar`, `Hero`,
 | Context menu | `wipe` `rise` | `wipe` |
 | Popconfirm | `pulse` `scale` | `pulse` |
 | Hover card | `lift` `grow` | `lift` |
+| Segmented | `slide` `glow` `lift` `outline` | `slide` |
+| Steps | `pulse` `glow` `scale` `line` | `pulse` |
+| Timeline | `rise` `glow` `draw` | `rise` |
+| Statistic | `count` `rise` `glow` | `count` |
+| Carousel | `slide` `scale` `lift` | `slide` |
+| Marquee | `loop` `reverse` `glow` | `loop` |
 
 Switch, Checkbox, and Radio also take `color`: `neutral` `indigo` `blue` `pink` `red` `green` `amber`. It tints the on-state track, fill, pulse, and glow. Omit it for the motion defaults (neutral black, or indigo for glow / pulse / pop).
 

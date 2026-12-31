@@ -29,6 +29,7 @@ export const SELECT_CLASS =
  * @property {(args: { Component: import('react').ComponentType, props: Record<string, unknown>, previewKey: string }) => import('react').ReactNode} renderPreview
  * @property {'side' | 'below'} [previewPlacement] "below" gives wide components (navbars, heroes) the full width.
  * @property {string} [previewClassName]
+ * @property {import('react').CSSProperties} [previewStyle]
  * @property {string} [description]
  */
 
@@ -146,6 +147,10 @@ export function ComponentConfigurator({ schema }) {
   const selectFields = schema.fields.filter((field) => field.type !== 'checkbox')
   const checkboxFields = schema.fields.filter((field) => field.type === 'checkbox')
   const below = schema.previewPlacement === 'below'
+  const previewClassName = schema.previewClassName ?? ''
+  const previewOwnsMinHeight = /(?:^|\s)(?:(?:sm|md|lg|xl|2xl):)?!?min-h-/.test(previewClassName)
+    || /(?:^|\s)(?:(?:sm|md|lg|xl|2xl):)?min-h-\S+!/.test(previewClassName)
+  const previewOwnsAlign = /(?:^|\s)(?:items-|justify-)/.test(previewClassName)
 
   const previewPanel = (
     <div className={cn(below && 'border-t border-neutral-200/80 p-4 sm:p-5')}>
@@ -158,14 +163,18 @@ export function ComponentConfigurator({ schema }) {
         Preview
       </p>
       <div
+        data-contained-stage=""
         className={cn(
-          'relative isolate flex min-h-[12rem] flex-col items-center justify-center rounded-lg',
-          'border border-dashed border-neutral-200 bg-neutral-50/90 p-4 sm:min-h-[14rem] sm:p-6',
-          schema.previewClassName?.includes('overflow-visible')
+          'relative isolate flex flex-col rounded-lg',
+          'border border-dashed border-neutral-200 bg-neutral-50/90 p-4 sm:p-6',
+          !previewOwnsMinHeight && 'min-h-[12rem] sm:min-h-[14rem]',
+          !previewOwnsAlign && 'items-center justify-center',
+          previewClassName.includes('overflow-visible')
             ? 'overflow-visible'
             : 'overflow-hidden',
-          schema.previewClassName,
+          previewClassName,
         )}
+        style={schema.previewStyle}
       >
         {schema.renderPreview({ ...preview, previewKey })}
       </div>

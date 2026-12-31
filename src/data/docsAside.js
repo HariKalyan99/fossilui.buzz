@@ -28,6 +28,12 @@ import { version as popoverVersion } from '../../packages/fossil-popover/package
 import { version as contextMenuVersion } from '../../packages/fossil-context-menu/package.json'
 import { version as popconfirmVersion } from '../../packages/fossil-popconfirm/package.json'
 import { version as hoverCardVersion } from '../../packages/fossil-hover-card/package.json'
+import { version as segmentedVersion } from '../../packages/fossil-segmented/package.json'
+import { version as stepsVersion } from '../../packages/fossil-steps/package.json'
+import { version as timelineVersion } from '../../packages/fossil-timeline/package.json'
+import { version as statisticVersion } from '../../packages/fossil-statistic/package.json'
+import { version as carouselVersion } from '../../packages/fossil-carousel/package.json'
+import { version as marqueeVersion } from '../../packages/fossil-marquee/package.json'
 
 const pkg = (name, version) => ({
   name,
@@ -80,10 +86,24 @@ export const FAMILY_NPM_PACKAGES = {
     pkg('@fossilui/hover-card', hoverCardVersion),
     REACT,
   ],
+  motion: [
+    pkg('@fossilui/segmented', segmentedVersion),
+    pkg('@fossilui/steps', stepsVersion),
+    pkg('@fossilui/timeline', timelineVersion),
+    pkg('@fossilui/statistic', statisticVersion),
+    pkg('@fossilui/carousel', carouselVersion),
+    pkg('@fossilui/marquee', marqueeVersion),
+    REACT,
+  ],
 }
 
 /** Shared changelog strip shown under “On this page”. */
 export const RECENT_UPDATES = [
+  {
+    date: 'Dec 2026',
+    title: 'Motion family',
+    body: 'Segmented, steps, timeline, statistic, carousel, and marquee — twenty motion variants.',
+  },
   {
     date: 'Dec 2026',
     title: 'Overlays family',

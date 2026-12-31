@@ -92,6 +92,7 @@ function VariantGroups({ variants, reduceMotion }) {
                 )}
               >
                 <div
+                  data-contained-stage=""
                   className={cn(
                     'relative isolate flex w-full min-w-0 shrink-0 items-center justify-center',
                     'overflow-x-auto overflow-y-visible rounded-lg border border-dashed border-neutral-200/90',
@@ -296,7 +297,7 @@ function MobileToc({ id }) {
   }, [open])
 
   return (
-    <div ref={ref} className="relative mb-6 flex justify-start xl:hidden">
+    <div ref={ref} className="relative mb-6 flex justify-start 2xl:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -391,7 +392,7 @@ function SideRail({ slug }) {
   }, [])
 
   return (
-    <aside className="hidden min-w-0 self-start xl:sticky xl:top-24 xl:block">
+    <aside className="hidden min-w-0 self-start 2xl:sticky 2xl:top-24 2xl:block">
       <div
         ref={railRef}
         className={cn(
@@ -532,7 +533,7 @@ export function ComponentDocPage({
         Components
       </Link>
 
-      <div className="mt-4 grid min-w-0 gap-8 sm:mt-5 xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-6 xl:items-start">
+      <div className="mt-4 grid min-w-0 gap-8 sm:mt-5 2xl:grid-cols-[minmax(0,1fr)_15rem] 2xl:gap-6 2xl:items-start">
         <div className="min-w-0 overflow-x-clip">
           <SectionHeader
             className="mb-6 sm:mb-8 md:mb-10"

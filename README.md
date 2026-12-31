@@ -11,7 +11,7 @@ FossilUI is a developer-first platform for cloning page templates and installing
 This repository contains:
 
 - **The FossilUI platform** (this folder) — a React + Vite + Tailwind app that powers the template catalog, component docs, live configurators, and code viewer.
-- **[@fossilui/react](./packages/fossil-ui)** (npm **0.10.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, status (badge / progress / skeleton), quiet (divider / tag / avatar / breadcrumb / pagination / empty), and overlays (popover / context menu / popconfirm / hover card). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/popover`, `@fossilui/divider`, and the rest under `packages/`).
+- **[@fossilui/react](./packages/fossil-ui)** (npm **0.11.0**) — animated components: buttons, cards, modals, inputs, navbars, heroes, alerts, toasts, tabs, accordions, dropdowns, selects, tooltips, toggles, status (badge / progress / skeleton), quiet (divider / tag / avatar / breadcrumb / pagination / empty), overlays (popover / context menu / popconfirm / hover card), and motion display (segmented / steps / timeline / statistic / carousel / marquee). Import the full library or install a standalone family (`@fossilui/buttons`, `@fossilui/popover`, `@fossilui/segmented`, and the rest under `packages/`).
 - **Standalone templates** — each is a self-contained React + Vite + Tailwind project with its own `package.json` and deployment.
 
 ```

@@ -45,11 +45,19 @@ export default function DropdownPage() {
         items: DROPDOWN_VARIANTS,
         layout: 'compact',
         tileClassName: 'gap-3! p-3! sm:min-h-0 sm:gap-4! sm:p-4! md:p-4!',
-        stageClassName: 'min-h-[4.5rem] items-center justify-center px-3 py-3.5 sm:min-h-[4.75rem] sm:px-4 sm:py-4',
+        stageClassName:
+          'min-h-[23rem] items-center justify-center overflow-visible! px-3 py-8 sm:min-h-[24rem] sm:px-4 sm:py-9',
         renderPreview: (item) => {
           const Menu = DROPDOWN_COMPONENTS[item.component]
-          // Portal the menu (not contained) so cards stay compact; real installs do the same.
-          return <Menu label="Actions" items={DROPDOWN_ITEMS} className="max-w-full" />
+          return (
+            <Menu
+              contained
+              side={item.motion === 'slideUp' ? 'top' : 'bottom'}
+              label="Actions"
+              items={DROPDOWN_ITEMS}
+              className="max-w-full"
+            />
+          )
         },
       }}
       importGuide={{

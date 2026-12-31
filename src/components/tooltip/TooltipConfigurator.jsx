@@ -92,7 +92,8 @@ const SCHEMA = {
     </Component>
   ),
   previewPlacement: 'below',
-  previewClassName: 'min-h-[9rem]! overflow-visible! items-center! justify-center! p-3 sm:min-h-[10rem]! sm:p-4',
+  previewClassName: 'min-h-[11rem] overflow-visible items-center justify-center p-3 sm:min-h-[12rem] sm:p-4',
+  previewStyle: { minHeight: '11rem' },
   description:
     'Motion shapes the bubble entrance. Side picks placement. Show delay waits before hover or focus reveals the tip. On touch, tap the trigger to toggle.',
 }

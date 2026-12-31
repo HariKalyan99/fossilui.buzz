@@ -24,6 +24,7 @@ export const SELECT_ALIGNMENTS = ['start', 'center', 'end']
  * @param {boolean} [props.defaultOpen]
  * @param {(open: boolean) => void} [props.onOpenChange]
  * @param {'start' | 'center' | 'end'} [props.align]
+ * @param {'bottom' | 'top'} [props.side]
  * @param {number} [props.duration]
  * @param {string} [props.easing]
  * @param {number} [props.delay]
@@ -43,6 +44,7 @@ export function Select(props) {
     defaultOpen = false,
     onOpenChange,
     align = 'start',
+    side = 'bottom',
     contained = false,
     disabled = false,
     className,
@@ -72,7 +74,7 @@ export function Select(props) {
   const { mounted, visible, coords, rootRef, triggerRef, panelRef } = useFloatingOverlay({
     open: isOpen,
     onOpenChange: setIsOpen,
-    side: 'bottom',
+    side: side === 'top' ? 'top' : 'bottom',
     align,
     offset: 6,
     contained,

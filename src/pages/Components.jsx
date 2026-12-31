@@ -159,7 +159,7 @@ export default function Components() {
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-neutral-600">
         {COMPONENT_NAV_TOTAL_VARIANTS}+ curated variants across {COMPONENT_NAV.length} families —
-        buttons through quiet utilities. Pure CSS and native browser animations, so you only ship
+        buttons through motion display. Pure CSS and native browser animations, so you only ship
         what you import.
       </p>
 

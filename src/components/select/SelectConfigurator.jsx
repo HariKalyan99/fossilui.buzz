@@ -83,12 +83,13 @@ const SCHEMA = {
       {...props}
       items={props.items ?? SELECT_ITEMS}
       contained
-      className="relative flex min-h-[14rem] w-full max-w-sm flex-col items-center justify-start pt-1"
+      className="relative flex min-h-[18rem] w-full max-w-sm flex-col items-center justify-start pt-2"
     />
   ),
   previewPlacement: 'below',
   previewClassName:
-    'min-h-[16rem]! overflow-visible! items-center! justify-center! p-3 sm:min-h-[17rem]! sm:p-4',
+    'min-h-[20rem] overflow-visible items-center justify-start p-3 sm:min-h-[21rem] sm:p-4',
+  previewStyle: { minHeight: '20rem' },
   description:
     'Motion picks how the list appears. Align positions it against the trigger. The list opens below and flips above when space runs out. Duration, easing, and delay time the entrance.',
 }

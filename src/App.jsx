@@ -32,6 +32,7 @@ const Toggles = lazy(() => import('./pages/Toggles'))
 const Status = lazy(() => import('./pages/Status'))
 const Quiet = lazy(() => import('./pages/Quiet'))
 const Overlays = lazy(() => import('./pages/Overlays'))
+const Motion = lazy(() => import('./pages/Motion'))
 const Docs = lazy(() => import('./pages/Docs'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -146,6 +147,18 @@ function RouteSeo() {
     title = 'Overlays - Fossil UI'
     description =
       'Animated popovers, context menus, popconfirms, and hover cards from @fossilui/react — eight curated overlay variants.'
+  } else if (
+    path === '/components/motion' ||
+    path === '/components/segmented' ||
+    path === '/components/steps' ||
+    path === '/components/timeline' ||
+    path === '/components/statistic' ||
+    path === '/components/carousel' ||
+    path === '/components/marquee'
+  ) {
+    title = 'Motion - Fossil UI'
+    description =
+      'Animated segmented controls, steps, timelines, statistics, carousels, and marquees from @fossilui/react — twenty motion variants.'
   } else if (path === '/docs') {
     title = 'Docs - Fossil UI'
     description = 'Get Fossil UI templates running fast with install, local run, and customization guides.'
@@ -235,6 +248,13 @@ function AnimatedRoutes() {
             <Route path="context-menu" element={<Navigate to="/components/overlays" replace />} />
             <Route path="popconfirm" element={<Navigate to="/components/overlays" replace />} />
             <Route path="hover-card" element={<Navigate to="/components/overlays" replace />} />
+            <Route path="motion" element={<Motion />} />
+            <Route path="segmented" element={<Navigate to="/components/motion" replace />} />
+            <Route path="steps" element={<Navigate to="/components/motion" replace />} />
+            <Route path="timeline" element={<Navigate to="/components/motion" replace />} />
+            <Route path="statistic" element={<Navigate to="/components/motion" replace />} />
+            <Route path="carousel" element={<Navigate to="/components/motion" replace />} />
+            <Route path="marquee" element={<Navigate to="/components/motion" replace />} />
           </Route>
           <Route path="/code" element={<Navigate to="/templates" replace />} />
           <Route path="/docs" element={<Docs />} />
